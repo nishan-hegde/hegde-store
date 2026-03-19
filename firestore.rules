@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /bills/{billId} {
+      // Customers can READ their own bills; admin can READ all bills
+      allow read: if request.auth != null && (
+        (request.auth.token.phone_number != null && resource.data.customerId == request.auth.token.phone_number)
+        || request.auth.token.email == "1hegdenishan2002@gmail.com"
+      );
+      
+      // Only admin can WRITE/CREATE new bills (email must be admin)
+      allow create: if request.auth != null 
+        && request.auth.token.email == "1hegdenishan2002@gmail.com";
+      
+      allow update: if request.auth != null 
+        && request.auth.token.email == "1hegdenishan2002@gmail.com";
+      
+      // Nobody can DELETE bills
+      allow delete: if false;
+    }
+
+    // Customers collection — public read (customer login uses direct Firestore read, not Firebase Auth)
+    // Only admin can write (create/update/delete customers)
+    match /customers/{customerId} {
+      allow read: if true;
+      allow create, delete: if request.auth != null
+        && request.auth.token.email == "1hegdenishan2002@gmail.com";
+      // Allow admin full write, or allow unauthenticated password-only update (for forgot-password)
+      allow update: if (request.auth != null && request.auth.token.email == "1hegdenishan2002@gmail.com")
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['password']));
+    }
+
+    // Entries collection — public read for customer-facing pages
+    // Only admin can write
+    match /entries/{entryId} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email == "1hegdenishan2002@gmail.com";
+    }
+  }
+}

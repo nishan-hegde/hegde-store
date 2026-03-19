@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ಹೊಸ ಗ್ರಾಹಕ — ಹೆಗ್ಡೆ ಅಂಗಡಿ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Syne:wght@700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --green: #17a84a;
+      --green-dark: #f0faf3;
+      --green-card: #ffffff;
+      --green-pale: #1a5a2e;
+      --green-border: #c8e6d0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans Kannada', 'DM Sans', sans-serif;
+      background: var(--green-dark);
+      min-height: 100vh;
+      color: #1a3d1f;
+    }
+
+    header {
+      background: var(--green-card);
+      border-bottom: 1px solid var(--green-border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--green-pale);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .back-btn:hover {
+      color: var(--green);
+    }
+
+    .header-title {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a3d1f;
+    }
+
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .page-title {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a3d1f;
+      margin-bottom: 0.4rem;
+    }
+
+    .page-sub {
+      font-size: 0.85rem;
+      color: rgba(0, 0, 0, 0.45);
+      font-weight: 300;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-box-title {
+      font-size: 0.78rem;
+      color: var(--green);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: rgba(0, 0, 0, 0.45);
+      font-weight: 300;
+      margin-bottom: 0.4rem;
+      line-height: 1.5;
+    }
+
+    .form-card {
+      background: var(--green-card);
+      border: 1px solid var(--green-border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--green-pale);
+      margin-bottom: 0.4rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: var(--green-dark);
+      border: 2px solid var(--green-border);
+      border-radius: 10px;
+      color: #1a3d1f;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    input::placeholder {
+      color: #8faa96;
+    }
+
+    .phone-wrap {
+      position: relative;
+    }
+
+    .phone-prefix {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-60%);
+      color: rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+    }
+
+    .phone-wrap input {
+      padding-left: 3rem;
+    }
+
+    .password-info {
+      background: rgba(23, 168, 74, 0.08);
+      border: 1px solid rgba(23, 168, 74, 0.2);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .password-info-label {
+      font-size: 0.75rem;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .password-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: 0.1em;
+    }
+
+    .password-note {
+      font-size: 0.75rem;
+      color: rgba(0, 0, 0, 0.45);
+      margin-top: 0.3rem;
+      font-weight: 300;
+    }
+
+    .error-msg {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+      font-size: 0.85rem;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn:hover {
+      background: #1e9e4d;
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .success-card {
+      background: rgba(23, 168, 74, 0.1);
+      border: 1.5px solid rgba(23, 168, 74, 0.3);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      display: none;
+    }
+
+    .success-card.show {
+      display: block;
+    }
+
+    .success-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .success-title {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+
+    .success-detail {
+      font-size: 0.88rem;
+      color: rgba(0, 0, 0, 0.5);
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .success-password {
+      background: var(--green-card);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .success-password .label {
+      font-size: 0.75rem;
+      color: rgba(0, 0, 0, 0.45);
+      margin-bottom: 0.3rem;
+    }
+
+    .success-password .value {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: 0.15em;
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 0.85rem;
+      background: transparent;
+      color: var(--green-pale);
+      border: 1px solid var(--green-border);
+      border-radius: 10px;
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 0.8rem;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="home.html" class="back-btn">← ಹಿಂತಿರುಗಿ</a>
+    <div class="header-title">ಹೊಸ ಗ್ರಾಹಕ</div>
+    <div style="width:80px;"></div>
+  </header>
+
+  <main>
+    <div class="page-title">ಗ್ರಾಹಕ ರಚಿಸಿ</div>
+    <p class="page-sub">ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ. ಸಿಸ್ಟಮ್ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ SMS ಮೂಲಕ ಕಳುಹಿಸುತ್ತದೆ.</p>
+
+    <div class="info-box">
+      <div class="info-box-title">ℹ️ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ</div>
+      <div class="info-item">✅ ಸಿಸ್ಟಮ್ <strong>HGD4829</strong> ರೀತಿ ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸುತ್ತದೆ</div>
+      <div class="info-item">📱 ಪಾಸ್‌ವರ್ಡ್ SMS ಮೂಲಕ ಗ್ರಾಹಕರ ಮೊಬೈಲ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ</div>
+      <div class="info-item">🔑 ಗ್ರಾಹಕರು ಫೋನ್ ನಂಬರ್ + ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ ಲಾಗಿನ್ ಮಾಡುತ್ತಾರೆ</div>
+    </div>
+
+    <div class="form-card" id="formCard">
+      <label>ಗ್ರಾಹಕರ ಹೆಸರು</label>
+      <input type="text" id="customerName" placeholder="ಉದಾ: ರವಿ ಹೆಗ್ಡೆ" autocomplete="off" />
+
+      <label>ಮೊಬೈಲ್ ನಂಬರ್</label>
+      <div class="phone-wrap">
+        <span class="phone-prefix">+91</span>
+        <input type="tel" id="customerPhone" placeholder="9876543210" maxlength="10" inputmode="numeric" />
+      </div>
+
+      <div class="password-info">
+        <div class="password-info-label">🔑 ಸ್ವಯಂ ರಚಿತ ಪಾಸ್‌ವರ್ಡ್</div>
+        <div class="password-value" id="generatedPassword"></div>
+        <div class="password-note">ಇದನ್ನು SMS ಮೂಲಕ ಗ್ರಾಹಕರಿಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ</div>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <button class="btn" id="createBtn">
+        <span id="btnText">ಗ್ರಾಹಕ ರಚಿಸಿ</span>
+      </button>
+    </div>
+
+    <div class="success-card" id="successCard">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">ಗ್ರಾಹಕ ರಚಿಸಲಾಗಿದೆ!</div>
+      <div class="success-detail" id="successDetail"></div>
+      <div class="success-password">
+        <div class="label">ರಚಿಸಿದ ಪಾಸ್‌ವರ್ಡ್</div>
+        <div class="value" id="successPassword"></div>
+      </div>
+      <button class="btn" onclick="window.location.href='create-customer.html'">＋ ಮತ್ತೊಬ್ಬ ಗ್ರಾಹಕ ಸೇರಿಸಿ</button>
+      <a href="home.html" class="btn-outline">← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ</a>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+    import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js';
+    import { getFirestore, doc, setDoc, getDoc } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+    import { sendWelcomeMessage } from '../js/whatsapp.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBblS7IEt26YXA7kpavhgvi45dLlfvzMX4",
+      authDomain: "hegde-store.firebaseapp.com",
+      projectId: "hegde-store",
+      storageBucket: "hegde-store.firebasestorage.app",
+      messagingSenderId: "799415980193",
+      appId: "1:799415980193:web:c5ff1595ca4ea2928b60e0"
+    };
+
+    const ADMIN_EMAIL = '1hegdenishan2002@gmail.com';
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) { window.location.href = 'index.html'; return; }
+      if (user.email !== ADMIN_EMAIL) { window.location.href = '../index.html'; return; }
+    });
+
+    function generatePassword() { return 'HGD' + Math.floor(1000 + Math.random() * 9000); }
+
+    let currentPassword = generatePassword();
+    document.getElementById('generatedPassword').textContent = currentPassword;
+
+    document.getElementById('customerPhone').addEventListener('focus', () => {
+      currentPassword = generatePassword();
+      document.getElementById('generatedPassword').textContent = currentPassword;
+    });
+
+    // Old Fast2SMS sendWelcomeSMS (replaced by import from sms.js)
+    // async function sendWelcomeSMS(phone, name, password) {
+    //   const msg = `...`;
+    //   const url = `https://www.fast2sms.com/dev/bulkV2?authorization=${FAST2SMS_KEY}&route=q&message=${encodeURIComponent(msg)}&numbers=${phone.replace('+91', '')}`;
+    //   try { await fetch(url, { method: 'GET', mode: 'no-cors' }); } catch (e) { console.warn('SMS failed'); }
+    // }
+
+    const errorMsg = document.getElementById('errorMsg');
+    function showError(msg) { errorMsg.textContent = msg; errorMsg.classList.add('show'); }
+    function hideError() { errorMsg.classList.remove('show'); }
+    function setLoading(l) {
+      const btn = document.getElementById('createBtn');
+      document.getElementById('btnText').innerHTML = l ? '<span class="spinner"></span> ರಚಿಸಲಾಗುತ್ತಿದೆ...' : 'ಗ್ರಾಹಕ ರಚಿಸಿ';
+      btn.disabled = l;
+    }
+
+    document.getElementById('createBtn').addEventListener('click', async () => {
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.replace(/\D/g, '');
+      hideError();
+      if (!name) { showError('ದಯವಿಟ್ಟು ಗ್ರಾಹಕರ ಹೆಸರು ನಮೂದಿಸಿ.'); return; }
+      if (phone.length !== 10) { showError('ದಯವಿಟ್ಟು ಸರಿಯಾದ 10 ಅಂಕಿ ಮೊಬೈಲ್ ನಂಬರ್ ನಮೂದಿಸಿ.'); return; }
+      const fullPhone = '+91' + phone;
+      setLoading(true);
+      try {
+        const existing = await getDoc(doc(db, 'customers', fullPhone));
+        if (existing.exists()) { showError('ಈ ಫೋನ್ ನಂಬರ್‌ನಲ್ಲಿ ಗ್ರಾಹಕ ಈಗಾಗಲೇ ಇದ್ದಾರೆ.'); setLoading(false); return; }
+        await setDoc(doc(db, 'customers', fullPhone), {
+          name, phone: fullPhone, password: currentPassword,
+          totalDue: 0, createdAt: new Date().toISOString(),
+          smsSettings: { enabled: false, startDate: '', endDate: '', timeOfDay: '09:00', days: [] }
+        });
+        await sendWelcomeMessage(fullPhone, name, currentPassword);
+        document.getElementById('formCard').style.display = 'none';
+        document.getElementById('successCard').classList.add('show');
+        document.getElementById('successDetail').textContent = `${name} (+91 ${phone}) ರಚಿಸಲಾಗಿದೆ. WhatsApp ಕಳುಹಿಸಲಾಗಿದೆ.`;
+        document.getElementById('successPassword').textContent = currentPassword;
+      } catch (err) {
+        showError('ದೋಷ: ' + (err.message || 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'));
+      }
+      setLoading(false);
+    });
+
+    ['customerName', 'customerPhone'].forEach(id =>
+      document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('createBtn').click(); })
+    );
+  </script>
+</body>
+
+</html>

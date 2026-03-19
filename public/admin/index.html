@@ -1,0 +1,292 @@
+﻿<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>à²†à²¡à²³à²¿à²¤ à²²à²¾à²—à²¿à²¨à³ â€” à²¹à³†à²—à³à²¡à³† à²…à²‚à²—à²¡à²¿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Syne:wght@700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --green: #17a84a;
+      --green-dark: #f0faf3;
+      --green-card: #ffffff;
+      --green-pale: #1a5a2e;
+      --green-border: #c8e6d0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans Kannada', 'DM Sans', sans-serif;
+      background: var(--green-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .brand-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .brand-kn {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--green-pale);
+      margin-top: 0.2rem;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: rgba(0, 0, 0, 0.45);
+      margin-top: 0.2rem;
+      font-weight: 300;
+    }
+
+    .card {
+      background: var(--green-card);
+      border-radius: 16px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--green-border);
+    }
+
+    .card-title {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1a3d1f;
+      margin-bottom: 0.3rem;
+    }
+
+    .card-sub {
+      font-size: 0.82rem;
+      color: rgba(0, 0, 0, 0.45);
+      font-weight: 300;
+      margin-bottom: 1.8rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--green-pale);
+      margin-bottom: 0.4rem;
+      font-family: 'Noto Sans Kannada', sans-serif;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: var(--green-dark);
+      border: 2px solid var(--green-border);
+      border-radius: 10px;
+      color: #1a3d1f;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    input::placeholder {
+      color: #8faa96;
+    }
+
+    .error-msg {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+      font-size: 0.85rem;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: none;
+      font-family: 'Noto Sans Kannada', sans-serif;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn:hover {
+      background: #1e9e4d;
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 1.5rem;
+      color: rgba(0, 0, 0, 0.4);
+      text-decoration: none;
+      font-size: 0.83rem;
+      transition: color 0.2s;
+      font-family: 'Noto Sans Kannada', sans-serif;
+    }
+
+    .back-link:hover {
+      color: var(--green-pale);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="brand">
+    <div class="brand-name">Hegde Store</div>
+    <div class="brand-kn">à²¹à³†à²—à³à²¡à³† à²…à²‚à²—à²¡à²¿</div>
+    <div class="brand-sub">à²¦à³Šà²‚à²¡à³‡à²°à²‚à²—à²¡à²¿, à²‰à²¡à³à²ªà²¿, à²•à²°à³à²¨à²¾à²Ÿà²•</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">à²†à²¡à²³à²¿à²¤ à²ªà³à²¯à²¾à²¨à³†à²²à³</div>
+    <div class="card-sub">à²–à²¾à²¤à³†à²—à²³à²¨à³à²¨à³ à²¨à²¿à²°à³à²µà²¹à²¿à²¸à²²à³ à²²à²¾à²—à²¿à²¨à³ à²®à²¾à²¡à²¿</div>
+
+    <label>à²‡à²®à³‡à²²à³</label>
+    <input type="email" id="email" placeholder="admin@email.com" autocomplete="email" />
+
+    <label>à²ªà²¾à²¸à³â€Œà²µà²°à³à²¡à³</label>
+    <input type="password" id="password" placeholder="à²ªà²¾à²¸à³â€Œà²µà²°à³à²¡à³ à²¨à²®à³‚à²¦à²¿à²¸à²¿" autocomplete="current-password" />
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <button class="btn" id="loginBtn">
+      <span id="btnText">à²²à²¾à²—à²¿à²¨à³ à²®à²¾à²¡à²¿</span>
+    </button>
+
+    <a href="../index.html" class="back-link">â† à²…à²‚à²—à²¡à²¿à²—à³† à²¹à²¿à²‚à²¤à²¿à²°à³à²—à²¿</a>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBblS7IEt26YXA7kpavhgvi45dLlfvzMX4",
+      authDomain: "hegde-store.firebaseapp.com",
+      projectId: "hegde-store",
+      storageBucket: "hegde-store.firebasestorage.app",
+      messagingSenderId: "799415980193",
+      appId: "1:799415980193:web:c5ff1595ca4ea2928b60e0"
+    };
+
+    const ADMIN_EMAIL = '1hegdenishan2002@gmail.com';
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const loginBtn = document.getElementById('loginBtn');
+    const btnText = document.getElementById('btnText');
+    const errorMsg = document.getElementById('errorMsg');
+
+    onAuthStateChanged(auth, (user) => {
+      if (user && user.email === ADMIN_EMAIL) window.location.href = 'home.html';
+      else if (user) auth.signOut();
+    });
+
+    function showError(msg) { errorMsg.textContent = msg; errorMsg.classList.add('show'); }
+    function hideError() { errorMsg.classList.remove('show'); }
+    function setLoading(l) {
+      loginBtn.disabled = l;
+      btnText.innerHTML = l ? '<span class="spinner"></span> à²¦à²¯à²µà²¿à²Ÿà³à²Ÿà³ à²¨à²¿à²°à³€à²•à³à²·à²¿à²¸à²¿...' : 'à²²à²¾à²—à²¿à²¨à³ à²®à²¾à²¡à²¿';
+    }
+
+    loginBtn.addEventListener('click', async () => {
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      hideError();
+      if (!email) { showError('à²‡à²®à³‡à²²à³ à²¨à²®à³‚à²¦à²¿à²¸à²¿.'); return; }
+      if (!password) { showError('à²ªà²¾à²¸à³â€Œà²µà²°à³à²¡à³ à²¨à²®à³‚à²¦à²¿à²¸à²¿.'); return; }
+      setLoading(true);
+      try {
+        const result = await signInWithEmailAndPassword(auth, email, password);
+        if (result.user.email !== ADMIN_EMAIL) {
+          await auth.signOut();
+          showError('à²¨à³€à²µà³ à²†à²¡à²³à²¿à²¤à²—à²¾à²°à²°à²¾à²—à²¿ à²…à²§à²¿à²•à²¾à²° à²¹à³Šà²‚à²¦à²¿à²²à³à²².');
+          return;
+        }
+        window.location.href = 'home.html';
+      } catch {
+        showError('à²¤à²ªà³à²ªà²¾à²¦ à²‡à²®à³‡à²²à³ à²…à²¥à²µà²¾ à²ªà²¾à²¸à³â€Œà²µà²°à³à²¡à³. à²®à²¤à³à²¤à³† à²ªà³à²°à²¯à²¤à³à²¨à²¿à²¸à²¿.');
+      }
+      setLoading(false);
+    });
+
+    [emailInput, passwordInput].forEach(el =>
+      el.addEventListener('keydown', e => { if (e.key === 'Enter') loginBtn.click(); })
+    );
+  </script>
+</body>
+
+</html>
+
+

@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ಗ್ರಾಹಕ — ಹೆಗ್ಡೆ ಅಂಗಡಿ ಆಡಳಿತ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Syne:wght@700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --green: #17a84a;
+      --green-dark: #f0faf3;
+      --green-card: #ffffff;
+      --green-pale: #1a5a2e;
+      --green-border: #c8e6d0;
+      --red: #ef4444;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans Kannada', 'DM Sans', sans-serif;
+      background: var(--green-dark);
+      min-height: 100vh;
+      color: #1a3d1f;
+    }
+
+    header {
+      background: var(--green-card);
+      border-bottom: 1px solid var(--green-border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--green-pale);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .back-btn:hover {
+      color: var(--green);
+    }
+
+    .header-title {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a3d1f;
+    }
+
+    .sms-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent;
+      border: 1px solid var(--green-border);
+      color: var(--green-pale);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-family: 'Noto Sans Kannada', sans-serif;
+    }
+
+    .sms-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .profile-card {
+      background: linear-gradient(135deg, var(--green) 0%, #0d6b30 100%);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::after {
+      content: '';
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      top: -50px;
+      right: -30px;
+    }
+
+    .profile-name {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.2rem;
+    }
+
+    .profile-phone {
+      font-size: 0.85rem;
+      color: rgba(0, 0, 0, 0.6);
+      margin-bottom: 1.2rem;
+    }
+
+    .profile-due-label {
+      font-size: 0.75rem;
+      color: rgba(0, 0, 0, 0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-family: 'Noto Sans Kannada', sans-serif;
+    }
+
+    .profile-due-amount {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: white;
+      line-height: 1;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .action-btn {
+      padding: 0.9rem;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .action-btn.credit {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1.5px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+    }
+
+    .action-btn.credit:hover {
+      background: rgba(239, 68, 68, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.debit {
+      background: rgba(23, 168, 74, 0.15);
+      border: 1.5px solid rgba(23, 168, 74, 0.3);
+      color: var(--green);
+    }
+
+    .action-btn.debit:hover {
+      background: rgba(23, 168, 74, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--green-card);
+      border-radius: 20px 20px 0 0;
+      padding: 2rem 1.5rem;
+      width: 100%;
+      max-width: 600px;
+      border: 1px solid var(--green-border);
+      transform: translateY(30px);
+      transition: transform 0.25s;
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0);
+    }
+
+    .modal-title {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-title.credit {
+      color: #f87171;
+    }
+
+    .modal-title.debit {
+      color: var(--green);
+    }
+
+    .modal-sub {
+      font-size: 0.82rem;
+      color: rgba(0, 0, 0, 0.45);
+      margin-bottom: 1rem;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--green-pale);
+      margin-bottom: 0.4rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: var(--green-dark);
+      border: 2px solid var(--green-border);
+      border-radius: 10px;
+      color: #1a3d1f;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #8faa96;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .modal-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      padding: 0.85rem;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1e9e4d;
+    }
+
+    .btn-primary.red {
+      background: var(--red);
+    }
+
+    .btn-primary.red:hover {
+      background: #dc2626;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border: 1px solid var(--green-border);
+      color: rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-cancel:hover {
+      border-color: rgba(0, 0, 0, 0.4);
+      color: white;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .error-msg {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+      font-size: 0.83rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+      display: none;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: rgba(0, 0, 0, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .entries-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .entry-card {
+      background: var(--green-card);
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .entry-card.credit {
+      border-left: 3px solid var(--red);
+    }
+
+    .entry-card.debit {
+      border-left: 3px solid var(--green);
+    }
+
+    .entry-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .entry-type {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+      font-family: 'Noto Sans Kannada', sans-serif;
+    }
+
+    .entry-type.credit {
+      color: #f87171;
+    }
+
+    .entry-type.debit {
+      color: var(--green);
+    }
+
+    .entry-details {
+      font-size: 0.88rem;
+      color: rgba(0, 0, 0, 0.6);
+      font-weight: 300;
+      margin-bottom: 0.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .entry-date {
+      font-size: 0.75rem;
+      color: rgba(0, 0, 0, 0.4);
+    }
+
+    .entry-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .entry-amount {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .entry-amount.credit {
+      color: #f87171;
+    }
+
+    .entry-amount.debit {
+      color: var(--green);
+    }
+
+    .delete-btn {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border-radius: 6px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.72rem;
+      cursor: pointer;
+      margin-top: 0.4rem;
+      display: block;
+      margin-left: auto;
+      transition: all 0.2s;
+      font-family: 'Noto Sans Kannada', sans-serif;
+    }
+
+    .delete-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    .empty-state,
+    .loading-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: rgba(0, 0, 0, 0.4);
+      font-size: 0.88rem;
+    }
+
+    .loading-spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--green-border);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green-card);
+      border: 1px solid var(--green-border);
+      color: #1a3d1f;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      z-index: 200;
+      white-space: nowrap;
+      font-family: 'Noto Sans Kannada', sans-serif;
+    }
+
+    .toast.show {
+      display: block;
+      animation: fadeUp 0.3s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    .confirm-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .confirm-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .confirm-box {
+      background: var(--green-card);
+      border: 1px solid var(--green-border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+
+    .confirm-icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .confirm-title {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1a3d1f;
+      margin-bottom: 0.5rem;
+    }
+
+    .confirm-sub {
+      font-size: 0.83rem;
+      color: rgba(0, 0, 0, 0.45);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .confirm-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+
+    @media (max-width: 500px) {
+      .action-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="home.html" class="back-btn">← ಹಿಂತಿರುಗಿ</a>
+    <div class="header-title" id="headerName">ಗ್ರಾಹಕ</div>
+    <a class="sms-btn" id="smsSettingsLink" href="#">📱 SMS</a>
+  </header>
+
+  <main>
+    <div class="profile-card">
+      <div class="profile-name" id="profileName">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</div>
+      <div class="profile-phone" id="profilePhone"></div>
+      <div class="profile-due-label">ಒಟ್ಟು ಬಾಕಿ ಮೊತ್ತ</div>
+      <div class="profile-due-amount">₹<span id="profileDue">0</span></div>
+    </div>
+
+    <div class="action-row">
+      <button class="action-btn credit" id="creditBtn">➕ ಸಾಲ ನೀಡಿ</button>
+      <button class="action-btn debit" id="debitBtn">➖ ಹಣ ಸ್ವೀಕರಿಸಿ</button>
+    </div>
+
+    <div class="section-title">ವ್ಯವಹಾರ ಇತಿಹಾಸ</div>
+    <div class="entries-list" id="entriesList">
+      <div class="loading-state">
+        <div class="loading-spinner"></div>ಲೋಡ್ ಆಗುತ್ತಿದೆ...
+      </div>
+    </div>
+  </main>
+
+  <!-- CREDIT MODAL -->
+  <div class="modal-overlay" id="creditModal">
+    <div class="modal">
+      <div class="modal-title credit">➕ ಸಾಲ ನಮೂದಿಸಿ</div>
+      <p class="modal-sub">ಗ್ರಾಹಕರು ಸರಕು ತೆಗೆದುಕೊಂಡಿದ್ದಾರೆ — ಬಾಕಿ ಹೆಚ್ಚಾಗುತ್ತದೆ</p>
+      <label>ಮೊತ್ತ (₹)</label>
+      <input type="number" id="creditAmount" placeholder="450" min="0" step="0.01" />
+      <label>ವಿವರಗಳು</label>
+      <textarea id="creditDetails" placeholder="ಅಕ್ಕಿ 5kg, ಎಣ್ಣೆ 1L, ಸಕ್ಕರೆ 2kg..."></textarea>
+      <div class="error-msg" id="creditError"></div>
+      <div class="modal-btns">
+        <button class="btn btn-cancel" id="creditCancel">ರದ್ದುಮಾಡಿ</button>
+        <button class="btn btn-primary red" id="creditSubmit"><span id="creditBtnText">ಸಾಲ ಸೇರಿಸಿ</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEBIT MODAL -->
+  <div class="modal-overlay" id="debitModal">
+    <div class="modal">
+      <div class="modal-title debit">➖ ಹಣ ಸ್ವೀಕರಿಸಿ</div>
+      <p class="modal-sub">ಗ್ರಾಹಕರು ಹಣ ಪಾವತಿಸಿದ್ದಾರೆ — ಬಾಕಿ ಕಡಿಮೆಯಾಗುತ್ತದೆ</p>
+      <label>ಮೊತ್ತ (₹)</label>
+      <input type="number" id="debitAmount" placeholder="500" min="0" step="0.01" />
+      <label>ವಿವರಗಳು (ಐಚ್ಛಿಕ)</label>
+      <textarea id="debitDetails" placeholder="ನಗದು ಪಾವತಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ..."></textarea>
+      <div class="error-msg" id="debitError"></div>
+      <div class="modal-btns">
+        <button class="btn btn-cancel" id="debitCancel">ರದ್ದುಮಾಡಿ</button>
+        <button class="btn btn-primary" id="debitSubmit"><span id="debitBtnText">ಹಣ ದಾಖಲಿಸಿ</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+      <div class="confirm-icon">🗑️</div>
+      <div class="confirm-title">ನಮೂದು ಅಳಿಸಬೇಕೇ?</div>
+      <div class="confirm-sub">ಇದು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲ್ಪಡುತ್ತದೆ ಮತ್ತು ಬಾಕಿ ಮೊತ್ತ ನವೀಕರಿಸಲಾಗುತ್ತದೆ.</div>
+      <div class="confirm-btns">
+        <button class="btn btn-cancel" id="confirmCancel">ರದ್ದುಮಾಡಿ</button>
+        <button class="btn btn-primary red" id="confirmDelete">ಅಳಿಸಿ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+    import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js';
+    import { getFirestore, doc, getDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+    import { sendCreditMessage, sendDebitMessage } from '../js/whatsapp.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBblS7IEt26YXA7kpavhgvi45dLlfvzMX4",
+      authDomain: "hegde-store.firebaseapp.com",
+      projectId: "hegde-store",
+      storageBucket: "hegde-store.firebasestorage.app",
+      messagingSenderId: "799415980193",
+      appId: "1:799415980193:web:c5ff1595ca4ea2928b60e0"
+    };
+
+    const ADMIN_EMAIL = '1hegdenishan2002@gmail.com';
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const params = new URLSearchParams(window.location.search);
+    const customerPhone = decodeURIComponent(params.get('phone') || '');
+    if (!customerPhone) window.location.href = 'home.html';
+
+    document.getElementById('smsSettingsLink').href = `sms-settings.html?phone=${encodeURIComponent(customerPhone)}`;
+
+    let customerData = {};
+    let entryToDelete = null;
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) { window.location.href = 'index.html'; return; }
+      if (user.email !== ADMIN_EMAIL) { window.location.href = '../index.html'; return; }
+      loadCustomer();
+    });
+
+    async function loadCustomer() {
+      try {
+        const snap = await getDoc(doc(db, 'customers', customerPhone));
+        if (!snap.exists()) { window.location.href = 'home.html'; return; }
+        customerData = snap.data();
+        document.getElementById('profileName').textContent = customerData.name || 'ಅಜ್ಞಾತ';
+        document.getElementById('headerName').textContent = customerData.name || 'ಗ್ರಾಹಕ';
+        document.getElementById('profilePhone').textContent = '📞 ' + (customerData.phone || '');
+        document.getElementById('profileDue').textContent = (customerData.totalDue || 0).toLocaleString('en-IN');
+        loadEntries();
+      } catch { showToast('ಗ್ರಾಹಕ ಲೋಡ್ ಮಾಡಲು ದೋಷ.'); }
+    }
+
+    async function loadEntries() {
+      try {
+        const q = query(collection(db, 'entries'), where('customerId', '==', customerPhone), orderBy('createdAt', 'desc'));
+        const snap = await getDocs(q);
+        const list = document.getElementById('entriesList');
+        if (snap.empty) { list.innerHTML = '<div class="empty-state">ಯಾವುದೇ ವ್ಯವಹಾರಗಳಿಲ್ಲ.</div>'; return; }
+        list.innerHTML = snap.docs.map(d => {
+          const e = d.data();
+          const date = e.createdAt ? new Date(e.createdAt).toLocaleString('kn-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+          return `
+            <div class="entry-card ${e.type}">
+              <div class="entry-left">
+                <div class="entry-type ${e.type}">${e.type === 'credit' ? '➕ ಸಾಲ' : '➖ ಹಣ ಪಾವತಿ'}</div>
+                <div class="entry-details">${e.details || '—'}</div>
+                <div class="entry-date">${date}</div>
+              </div>
+              <div class="entry-right">
+                <div class="entry-amount ${e.type}">${e.type === 'credit' ? '+' : '-'}₹${(e.amount || 0).toLocaleString('en-IN')}</div>
+                <button class="delete-btn" data-id="${d.id}" data-type="${e.type}" data-amount="${e.amount}">🗑 ಅಳಿಸಿ</button>
+              </div>
+            </div>`;
+        }).join('');
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            entryToDelete = { id: btn.dataset.id, type: btn.dataset.type, amount: parseFloat(btn.dataset.amount) };
+            document.getElementById('confirmOverlay').classList.add('open');
+          });
+        });
+      } catch { document.getElementById('entriesList').innerHTML = '<div class="empty-state">ನಮೂದುಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ದೋಷ.</div>'; }
+    }
+
+
+
+    async function addEntry(type, amount, details) {
+      await addDoc(collection(db, 'entries'), { customerId: customerPhone, type, amount, details: details || (type === 'credit' ? 'ಸಾಲ ನಮೂದು' : 'ಹಣ ಸ್ವೀಕೃತ'), createdAt: new Date().toISOString() });
+      const currentDue = customerData.totalDue || 0;
+      const newDue = type === 'credit' ? currentDue + amount : Math.max(0, currentDue - amount);
+      await updateDoc(doc(db, 'customers', customerPhone), { totalDue: newDue });
+      customerData.totalDue = newDue;
+      document.getElementById('profileDue').textContent = newDue.toLocaleString('en-IN');
+      const name = customerData.name || 'ಗ್ರಾಹಕ';
+      try {
+        if (type === 'credit') {
+          await sendCreditMessage(customerPhone, name, amount, details || '—', newDue);
+          showToast('✅ ಸಾಲ ನಮೂದಿಸಲಾಗಿದೆ & WhatsApp ಕಳುಹಿಸಲಾಗಿದೆ!');
+        } else {
+          await sendDebitMessage(customerPhone, name, amount, newDue);
+          showToast('✅ ಹಣ ದಾಖಲಿಸಲಾಗಿದೆ & WhatsApp ಕಳುಹಿಸಲಾಗಿದೆ!');
+        }
+      } catch { console.warn('WhatsApp ವಿಫಲ'); }
+      loadEntries();
+    }
+
+    // Credit modal
+    document.getElementById('creditBtn').addEventListener('click', () => {
+      document.getElementById('creditAmount').value = '';
+      document.getElementById('creditDetails').value = '';
+      document.getElementById('creditError').classList.remove('show');
+      document.getElementById('creditModal').classList.add('open');
+      setTimeout(() => document.getElementById('creditAmount').focus(), 300);
+    });
+    document.getElementById('creditCancel').addEventListener('click', () => document.getElementById('creditModal').classList.remove('open'));
+    document.getElementById('creditSubmit').addEventListener('click', async () => {
+      const amount = parseFloat(document.getElementById('creditAmount').value);
+      const details = document.getElementById('creditDetails').value.trim();
+      const errEl = document.getElementById('creditError');
+      errEl.classList.remove('show');
+      if (isNaN(amount) || amount <= 0) { errEl.textContent = 'ಸರಿಯಾದ ಮೊತ್ತ ನಮೂದಿಸಿ.'; errEl.classList.add('show'); return; }
+      const btn = document.getElementById('creditSubmit');
+      btn.disabled = true;
+      document.getElementById('creditBtnText').innerHTML = '<span class="spinner"></span>';
+      try {
+        await addEntry('credit', amount, details);
+        document.getElementById('creditModal').classList.remove('open');
+        showToast('✅ ಸಾಲ ನಮೂದಿಸಲಾಗಿದೆ & WhatsApp ಕಳುಹಿಸಲಾಗಿದೆ!');
+      } catch { errEl.textContent = 'ದೋಷ ಉಂಟಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'; errEl.classList.add('show'); }
+      btn.disabled = false;
+      document.getElementById('creditBtnText').textContent = 'ಸಾಲ ಸೇರಿಸಿ';
+    });
+
+    // Debit modal
+    document.getElementById('debitBtn').addEventListener('click', () => {
+      document.getElementById('debitAmount').value = '';
+      document.getElementById('debitDetails').value = '';
+      document.getElementById('debitError').classList.remove('show');
+      document.getElementById('debitModal').classList.add('open');
+      setTimeout(() => document.getElementById('debitAmount').focus(), 300);
+    });
+    document.getElementById('debitCancel').addEventListener('click', () => document.getElementById('debitModal').classList.remove('open'));
+    document.getElementById('debitSubmit').addEventListener('click', async () => {
+      const amount = parseFloat(document.getElementById('debitAmount').value);
+      const details = document.getElementById('debitDetails').value.trim();
+      const errEl = document.getElementById('debitError');
+      errEl.classList.remove('show');
+      if (isNaN(amount) || amount <= 0) { errEl.textContent = 'ಸರಿಯಾದ ಮೊತ್ತ ನಮೂದಿಸಿ.'; errEl.classList.add('show'); return; }
+      const btn = document.getElementById('debitSubmit');
+      btn.disabled = true;
+      document.getElementById('debitBtnText').innerHTML = '<span class="spinner"></span>';
+      try {
+        await addEntry('debit', amount, details);
+        document.getElementById('debitModal').classList.remove('open');
+        showToast('✅ ಹಣ ದಾಖಲಿಸಲಾಗಿದೆ & WhatsApp ಕಳುಹಿಸಲಾಗಿದೆ!');
+      } catch { errEl.textContent = 'ದೋಷ ಉಂಟಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'; errEl.classList.add('show'); }
+      btn.disabled = false;
+      document.getElementById('debitBtnText').textContent = 'ಹಣ ದಾಖಲಿಸಿ';
+    });
+
+    // Delete confirm
+    document.getElementById('confirmCancel').addEventListener('click', () => { document.getElementById('confirmOverlay').classList.remove('open'); entryToDelete = null; });
+    document.getElementById('confirmDelete').addEventListener('click', async () => {
+      if (!entryToDelete) return;
+      const btn = document.getElementById('confirmDelete');
+      btn.disabled = true; btn.textContent = 'ಅಳಿಸಲಾಗುತ್ತಿದೆ...';
+      try {
+        await deleteDoc(doc(db, 'entries', entryToDelete.id));
+        const currentDue = customerData.totalDue || 0;
+        const newDue = entryToDelete.type === 'credit' ? Math.max(0, currentDue - entryToDelete.amount) : currentDue + entryToDelete.amount;
+        await updateDoc(doc(db, 'customers', customerPhone), { totalDue: newDue });
+        customerData.totalDue = newDue;
+        document.getElementById('profileDue').textContent = newDue.toLocaleString('en-IN');
+        document.getElementById('confirmOverlay').classList.remove('open');
+        entryToDelete = null;
+        loadEntries();
+        showToast('🗑️ ನಮೂದು ಅಳಿಸಲಾಗಿದೆ.');
+      } catch { showToast('ಅಳಿಸಲು ದೋಷ ಉಂಟಾಗಿದೆ.'); }
+      btn.disabled = false; btn.textContent = 'ಅಳಿಸಿ';
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    ['creditModal', 'debitModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', function (e) { if (e.target === this) this.classList.remove('open'); });
+    });
+  </script>
+</body>
+
+</html>

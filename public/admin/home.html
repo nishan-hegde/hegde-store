@@ -1,0 +1,455 @@
+﻿<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ಆಡಳಿತ ಮುಖಪುಟ — ಹೆಗ್ಡೆ ಅಂಗಡಿ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Syne:wght@700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --green: #17a84a;
+      --green-dark: #f0faf3;
+      --green-card: #ffffff;
+      --green-pale: #1a5a2e;
+      --green-border: #c8e6d0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans Kannada', 'DM Sans', sans-serif;
+      background: var(--green-dark);
+      min-height: 100vh;
+      color: #1a3d1f;
+    }
+
+    header {
+      background: var(--green-card);
+      border-bottom: 1px solid var(--green-border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .logo span {
+      color: rgba(0, 0, 0, 0.45);
+      font-size: 0.78rem;
+      font-weight: 400;
+      margin-left: 0.4rem;
+      font-family: 'Noto Sans Kannada', sans-serif;
+    }
+
+    .logout-btn {
+      background: transparent;
+      border: 1px solid var(--green-border);
+      color: var(--green-pale);
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .logout-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    main {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1a3d1f;
+    }
+
+    .create-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .create-btn:hover {
+      background: #1e9e4d;
+      transform: translateY(-1px);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--green-card);
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(0, 0, 0, 0.45);
+      margin-top: 0.2rem;
+      font-family: 'Noto Sans Kannada', sans-serif;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8faa96;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.85rem 1rem 0.85rem 2.8rem;
+      background: var(--green-card);
+      border: 2px solid var(--green-border);
+      border-radius: 12px;
+      color: #1a3d1f;
+      font-family: 'Noto Sans Kannada', 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    .search-input::placeholder {
+      color: #8faa96;
+    }
+
+    .customers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .customer-card {
+      background: var(--green-card);
+      border: 1px solid var(--green-border);
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .customer-card:hover {
+      border-color: var(--green);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(23, 168, 74, 0.1);
+    }
+
+    .customer-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .customer-avatar {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--green), #0d6b30);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .customer-name {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-weight: 700;
+      font-size: 0.97rem;
+      color: #1a3d1f;
+    }
+
+    .customer-phone {
+      font-size: 0.8rem;
+      color: rgba(0, 0, 0, 0.45);
+      margin-top: 0.15rem;
+    }
+
+    .customer-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .customer-due {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .customer-due.has-due {
+      color: #f87171;
+    }
+
+    .customer-due.no-due {
+      color: var(--green);
+    }
+
+    .due-label {
+      font-size: 0.72rem;
+      color: rgba(0, 0, 0, 0.45);
+      margin-top: 0.15rem;
+      font-family: 'Noto Sans Kannada', sans-serif;
+    }
+
+    .arrow {
+      color: rgba(0, 0, 0, 0.3);
+      margin-left: 0.5rem;
+    }
+
+    .loading-state,
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: rgba(0, 0, 0, 0.45);
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--green-border);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .empty-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    @media (max-width: 500px) {
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">Hegde Store <span>ಆಡಳಿತ</span></div>
+    <button class="logout-btn" id="logoutBtn">ಲಾಗ್ ಔಟ್</button>
+  </header>
+
+  <main>
+    <div class="top-bar">
+      <div class="page-title">ಎಲ್ಲಾ ಗ್ರಾಹಕರು</div>
+      <a href="create-customer.html" class="create-btn">＋ ಹೊಸ ಗ್ರಾಹಕ</a>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number" id="totalCustomers">—</div>
+        <div class="stat-label">ಒಟ್ಟು ಗ್ರಾಹಕರು</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalDue">—</div>
+        <div class="stat-label">ಒಟ್ಟು ಬಾಕಿ (₹)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="activeCustomers">—</div>
+        <div class="stat-label">ಬಾಕಿ ಇರುವವರು</div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" type="text" id="searchInput" placeholder="ಹೆಸರು ಅಥವಾ ಫೋನ್ ಮೂಲಕ ಹುಡುಕಿ..." />
+    </div>
+
+    <div class="customers-list" id="customersList">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        ಗ್ರಾಹಕರನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+    import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js';
+    import { getFirestore, collection, getDocs, orderBy, query } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBblS7IEt26YXA7kpavhgvi45dLlfvzMX4",
+      authDomain: "hegde-store.firebaseapp.com",
+      projectId: "hegde-store",
+      storageBucket: "hegde-store.firebasestorage.app",
+      messagingSenderId: "799415980193",
+      appId: "1:799415980193:web:c5ff1595ca4ea2928b60e0"
+    };
+
+    const ADMIN_EMAIL = '1hegdenishan2002@gmail.com';
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    let allCustomers = [];
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) { window.location.href = 'index.html'; return; }
+      if (user.email !== ADMIN_EMAIL) { window.location.href = '../index.html'; return; }
+      loadCustomers();
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await signOut(auth);
+      window.location.href = 'index.html';
+    });
+
+    async function loadCustomers() {
+      try {
+        const q = query(collection(db, 'customers'), orderBy('name'));
+        const snapshot = await getDocs(q);
+        allCustomers = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        updateStats();
+        renderCustomers(allCustomers);
+      } catch (e) {
+        console.error("error loading customers", e);
+        document.getElementById('customersList').innerHTML =
+          '<div class="empty-state"><div class="empty-icon">⚠️</div><p>ದೋಷ ಉಂಟಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</p></div>';
+      }
+    }
+
+    function updateStats() {
+      const total = allCustomers.length;
+      const totalDue = allCustomers.reduce((s, c) => s + (c.totalDue || 0), 0);
+      const active = allCustomers.filter(c => (c.totalDue || 0) > 0).length;
+      document.getElementById('totalCustomers').textContent = total;
+      document.getElementById('totalDue').textContent = '₹' + totalDue.toLocaleString('en-IN');
+      document.getElementById('activeCustomers').textContent = active;
+    }
+
+    function renderCustomers(customers) {
+      const list = document.getElementById('customersList');
+      if (!customers.length) {
+        list.innerHTML = `<div class="empty-state"><div class="empty-icon">👥</div><p>ಯಾವುದೇ ಗ್ರಾಹಕರಿಲ್ಲ.</p><a href="create-customer.html" class="create-btn" style="display:inline-flex;margin-top:1rem;">＋ ಮೊದಲ ಗ್ರಾಹಕ ಸೇರಿಸಿ</a></div>`;
+        return;
+      }
+      list.innerHTML = customers.map(c => {
+        const initials = (c.name || '?').split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+        const due = c.totalDue || 0;
+        const phone = (c.phone || '').replace('+91', '');
+        return `
+          <a class="customer-card" href="customer.html?phone=${encodeURIComponent(c.phone || c.id)}">
+            <div class="customer-left">
+              <div class="customer-avatar">${initials}</div>
+              <div>
+                <div class="customer-name">${c.name || 'ಅಜ್ಞಾತ'}</div>
+                <div class="customer-phone">📞 ${phone}</div>
+              </div>
+            </div>
+            <div class="customer-right">
+              <div class="customer-due ${due > 0 ? 'has-due' : 'no-due'}">₹${due.toLocaleString('en-IN')}</div>
+              <div class="due-label">${due > 0 ? 'ಬಾಕಿ ಇದೆ' : 'ಸಂಪೂರ್ಣ ತೀರಿದೆ'}</div>
+            </div>
+            <span class="arrow">›</span>
+          </a>`;
+      }).join('');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      const t = e.target.value.toLowerCase().trim();
+      renderCustomers(t ? allCustomers.filter(c =>
+        (c.name || '').toLowerCase().includes(t) || (c.phone || '').includes(t)
+      ) : allCustomers);
+    });
+  </script>
+</body>
+
+</html>

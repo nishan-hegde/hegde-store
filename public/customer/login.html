@@ -1,0 +1,507 @@
+﻿<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ಗ್ರಾಹಕ ಲಾಗಿನ್ — ಹೆಗ್ಡೆ ಅಂಗಡಿ</title>
+    <meta name="description"
+        content="Hegde Store customer login — view your credit bills online. Donderangadi, Udupi, Karnataka." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Syne:wght@700;800&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --green: #17a84a;
+            --green-dark: #f0faf3;
+            --green-card: #ffffff;
+            --green-pale: #1a5a2e;
+            --green-border: #c8e6d0;
+            --error: #ef4444;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Kannada', 'DM Sans', sans-serif;
+            background: var(--green-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        /* ── Language Switcher ── */
+        .lang-switcher {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.35rem;
+            z-index: 100;
+        }
+
+        .lang-btn {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 100px;
+            border: 1.5px solid var(--green);
+            background: transparent;
+            color: var(--green);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .lang-btn:hover {
+            background: rgba(23, 168, 74, 0.1);
+        }
+
+        .lang-btn.active {
+            background: var(--green);
+            color: white;
+        }
+
+        /* ── Brand ── */
+        .brand {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .brand-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .brand-kn {
+            font-family: 'Noto Sans Kannada', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--green-pale);
+            margin-top: 0.2rem;
+        }
+
+        .brand-sub {
+            font-size: 0.85rem;
+            color: rgba(0, 0, 0, 0.45);
+            margin-top: 0.2rem;
+            font-weight: 300;
+        }
+
+        /* ── Card ── */
+        .card {
+            background: var(--green-card);
+            border-radius: 16px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--green-border);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a3d1f;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-sub {
+            font-size: 0.82rem;
+            color: rgba(0, 0, 0, 0.45);
+            font-weight: 300;
+            margin-bottom: 1.8rem;
+        }
+
+        /* ── Inputs ── */
+        label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--green-pale);
+            margin-bottom: 0.4rem;
+        }
+
+        .phone-wrap {
+            position: relative;
+        }
+
+        .phone-prefix {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-60%);
+            color: rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .phone-wrap input {
+            padding-left: 3rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: var(--green-dark);
+            border: 2px solid var(--green-border);
+            border-radius: 10px;
+            color: #1a3d1f;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--green);
+        }
+
+        input::placeholder {
+            color: #8faa96;
+        }
+
+        /* ── Error ── */
+        .error-msg {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+            font-size: 0.85rem;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+
+        /* ── Button ── */
+        .btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background: #1e9e4d;
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── Links ── */
+        .forgot-link {
+            display: block;
+            text-align: right;
+            margin-top: -0.4rem;
+            margin-bottom: 1.2rem;
+            color: var(--green);
+            font-size: 0.82rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .forgot-link:hover {
+            color: var(--green-pale);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.5rem;
+            color: rgba(0, 0, 0, 0.4);
+            text-decoration: none;
+            font-size: 0.83rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--green-pale);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="kn">ಕನ್ನಡ</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="hi">हिन्दी</button>
+    </div>
+
+    <!-- Brand -->
+    <div class="brand">
+        <div class="brand-name">Hegde Store</div>
+        <div class="brand-kn" id="brandKn">ಹೆಗ್ಡೆ ಅಂಗಡಿ</div>
+        <div class="brand-sub" id="brandSub">ದೊಂಡೇರಂಗಡಿ, ಉಡುಪಿ, ಕರ್ನಾಟಕ</div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="card">
+        <div class="card-title" id="cardTitle">ಗ್ರಾಹಕ ಲಾಗಿನ್</div>
+        <div class="card-sub" id="cardSub">ನಿಮ್ಮ ಬಿಲ್ ನೋಡಲು ಲಾಗಿನ್ ಮಾಡಿ</div>
+
+        <label id="phoneLabel">ಮೊಬೈಲ್ ನಂಬರ್</label>
+        <div class="phone-wrap">
+            <span class="phone-prefix">+91</span>
+            <input type="tel" id="phone" placeholder="9876543210" maxlength="10" inputmode="numeric"
+                autocomplete="tel" />
+        </div>
+
+        <label id="passwordLabel">ಪಾಸ್‌ವರ್ಡ್</label>
+        <input type="password" id="password" placeholder="HGD****" autocomplete="current-password" />
+
+        <a href="forgot-password.html" class="forgot-link" id="forgotLink">ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದ್ದೀರಾ?</a>
+
+        <div class="error-msg" id="errorMsg"></div>
+
+        <button class="btn" id="loginBtn">
+            <span id="btnText">ಲಾಗಿನ್ ಮಾಡಿ</span>
+        </button>
+
+        <a href="../index.html" class="back-link" id="backLink">← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ</a>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+        import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBblS7IEt26YXA7kpavhgvi45dLlfvzMX4",
+            authDomain: "hegde-store.firebaseapp.com",
+            projectId: "hegde-store",
+            storageBucket: "hegde-store.firebasestorage.app",
+            messagingSenderId: "799415980193",
+            appId: "1:799415980193:web:c5ff1595ca4ea2928b60e0"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        /* ─── Translations ─── */
+        const translations = {
+            kn: {
+                brandKn: 'ಹೆಗ್ಡೆ ಅಂಗಡಿ',
+                brandSub: 'ದೊಂಡೇರಂಗಡಿ, ಉಡುಪಿ, ಕರ್ನಾಟಕ',
+                cardTitle: 'ಗ್ರಾಹಕ ಲಾಗಿನ್',
+                cardSub: 'ನಿಮ್ಮ ಬಿಲ್ ನೋಡಲು ಲಾಗಿನ್ ಮಾಡಿ',
+                phoneLabel: 'ಮೊಬೈಲ್ ನಂಬರ್',
+                passwordLabel: 'ಪಾಸ್‌ವರ್ಡ್',
+                forgotLink: 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದ್ದೀರಾ?',
+                btnText: 'ಲಾಗಿನ್ ಮಾಡಿ',
+                btnLoading: 'ದಯವಿಟ್ಟು ನಿರೀಕ್ಷಿಸಿ...',
+                backLink: '← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ',
+                errPhone: 'ದಯವಿಟ್ಟು ಸರಿಯಾದ 10 ಅಂಕಿ ಮೊಬೈಲ್ ನಂಬರ್ ನಮೂದಿಸಿ.',
+                errPassword: 'ದಯವಿಟ್ಟು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.',
+                errNotFound: 'ಈ ಫೋನ್ ನಂಬರ್ ನೋಂದಾಯಿಸಲಾಗಿಲ್ಲ.',
+                errWrongPass: 'ತಪ್ಪಾದ ಪಾಸ್‌ವರ್ಡ್. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+                errGeneric: 'ದೋಷ ಉಂಟಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'
+            },
+            en: {
+                brandKn: 'Hegde Store',
+                brandSub: 'Donderangadi, Udupi, Karnataka',
+                cardTitle: 'Customer Login',
+                cardSub: 'Login to view your bills',
+                phoneLabel: 'Mobile Number',
+                passwordLabel: 'Password',
+                forgotLink: 'Forgot password?',
+                btnText: 'Login',
+                btnLoading: 'Please wait...',
+                backLink: '← Back to Home',
+                errPhone: 'Please enter a valid 10-digit mobile number.',
+                errPassword: 'Please enter your password.',
+                errNotFound: 'This phone number is not registered.',
+                errWrongPass: 'Wrong password. Please try again.',
+                errGeneric: 'An error occurred. Please try again.'
+            },
+            hi: {
+                brandKn: 'हेगड़े स्टोर',
+                brandSub: 'दोंडेरंगादी, उडुपी, कर्नाटक',
+                cardTitle: 'ग्राहक लॉगिन',
+                cardSub: 'अपना बिल देखने के लिए लॉगिन करें',
+                phoneLabel: 'मोबाइल नंबर',
+                passwordLabel: 'पासवर्ड',
+                forgotLink: 'पासवर्ड भूल गए?',
+                btnText: 'लॉगिन करें',
+                btnLoading: 'कृपया प्रतीक्षा करें...',
+                backLink: '← होम पेज पर वापस',
+                errPhone: 'कृपया सही 10 अंक मोबाइल नंबर दर्ज करें।',
+                errPassword: 'कृपया पासवर्ड दर्ज करें।',
+                errNotFound: 'यह फ़ोन नंबर पंजीकृत नहीं है।',
+                errWrongPass: 'गलत पासवर्ड। कृपया पुनः प्रयास करें।',
+                errGeneric: 'त्रुटि हुई। कृपया पुनः प्रयास करें।'
+            }
+        };
+
+        let currentLang = localStorage.getItem('hegde_lang') || 'kn';
+
+        function applyLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('hegde_lang', lang);
+            const t = translations[lang];
+
+            // Update text
+            document.getElementById('brandKn').textContent = t.brandKn;
+            document.getElementById('brandSub').textContent = t.brandSub;
+            document.getElementById('cardTitle').textContent = t.cardTitle;
+            document.getElementById('cardSub').textContent = t.cardSub;
+            document.getElementById('phoneLabel').textContent = t.phoneLabel;
+            document.getElementById('passwordLabel').textContent = t.passwordLabel;
+            document.getElementById('forgotLink').textContent = t.forgotLink;
+            document.getElementById('backLink').textContent = t.backLink;
+
+            // Button text only if not loading
+            if (!document.getElementById('loginBtn').disabled) {
+                document.getElementById('btnText').textContent = t.btnText;
+            }
+
+            // Update font family for Hindi
+            const body = document.body;
+            if (lang === 'hi') {
+                body.style.fontFamily = "'Noto Sans Devanagari', 'DM Sans', sans-serif";
+            } else if (lang === 'en') {
+                body.style.fontFamily = "'DM Sans', sans-serif";
+            } else {
+                body.style.fontFamily = "'Noto Sans Kannada', 'DM Sans', sans-serif";
+            }
+
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+        }
+
+        // Language button listeners
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+        });
+
+        // Apply saved language on load
+        applyLang(currentLang);
+
+        /* ─── DOM refs ─── */
+        const phoneInput = document.getElementById('phone');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        const btnText = document.getElementById('btnText');
+        const errorMsg = document.getElementById('errorMsg');
+
+        function showError(msg) { errorMsg.textContent = msg; errorMsg.classList.add('show'); }
+        function hideError() { errorMsg.classList.remove('show'); }
+        function setLoading(l) {
+            loginBtn.disabled = l;
+            const t = translations[currentLang];
+            btnText.innerHTML = l
+                ? `<span class="spinner"></span> ${t.btnLoading}`
+                : t.btnText;
+        }
+
+        /* ─── If already logged in, go to profile ─── */
+        const existingSession = localStorage.getItem('hegde_customer');
+        if (existingSession) {
+            window.location.href = 'profile.html';
+        }
+
+        /* ─── Login logic ─── */
+        loginBtn.addEventListener('click', async () => {
+            const phone = phoneInput.value.replace(/\D/g, '');
+            const password = passwordInput.value;
+            const t = translations[currentLang];
+            hideError();
+
+            if (phone.length !== 10) { showError(t.errPhone); return; }
+            if (!password) { showError(t.errPassword); return; }
+
+            const fullPhone = '+91' + phone;
+            setLoading(true);
+
+            try {
+                const snap = await getDoc(doc(db, 'customers', fullPhone));
+
+                if (!snap.exists()) {
+                    showError(t.errNotFound);
+                    setLoading(false);
+                    return;
+                }
+
+                const data = snap.data();
+
+                if (data.password !== password) {
+                    showError(t.errWrongPass);
+                    setLoading(false);
+                    return;
+                }
+
+                // Save session
+                localStorage.setItem('hegde_customer', JSON.stringify({
+                    phone: fullPhone,
+                    name: data.name,
+                    loggedInAt: new Date().toISOString()
+                }));
+
+                // Redirect to profile
+                window.location.href = 'profile.html';
+
+            } catch (err) {
+                showError(t.errGeneric);
+            }
+
+            setLoading(false);
+        });
+
+        // Enter key support
+        [phoneInput, passwordInput].forEach(el =>
+            el.addEventListener('keydown', e => { if (e.key === 'Enter') loginBtn.click(); })
+        );
+    </script>
+</body>
+
+</html>

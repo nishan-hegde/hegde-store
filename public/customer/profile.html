@@ -1,0 +1,693 @@
+﻿<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ನನ್ನ ಖಾತೆ — ಹೆಗ್ಡೆ ಅಂಗಡಿ</title>
+    <meta name="description" content="View your credit account and recent transactions at Hegde Store." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Syne:wght@700;800&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --green: #17a84a;
+            --green-dark: #f0faf3;
+            --green-card: #ffffff;
+            --green-pale: #1a5a2e;
+            --green-border: #c8e6d0;
+            --red: #ef4444;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Kannada', 'DM Sans', sans-serif;
+            background: var(--green-dark);
+            min-height: 100vh;
+            color: #1a3d1f;
+        }
+
+        /* ── Language Switcher ── */
+        .lang-switcher {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.35rem;
+            z-index: 100;
+        }
+
+        .lang-btn {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 100px;
+            border: 1.5px solid var(--green);
+            background: transparent;
+            color: var(--green);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .lang-btn:hover {
+            background: rgba(23, 168, 74, 0.1);
+        }
+
+        .lang-btn.active {
+            background: var(--green);
+            color: white;
+        }
+
+        /* ── Header ── */
+        header {
+            background: var(--green-card);
+            border-bottom: 1px solid var(--green-border);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a3d1f;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: transparent;
+            border: 1px solid var(--green-border);
+            color: var(--green-pale);
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .logout-btn:hover {
+            border-color: var(--red);
+            color: #f87171;
+        }
+
+        /* ── Main ── */
+        main {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* ── Profile Card ── */
+        .profile-card {
+            background: linear-gradient(135deg, var(--green) 0%, #0d6b30 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            top: -50px;
+            right: -30px;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            bottom: -20px;
+            left: -20px;
+        }
+
+        .greeting {
+            font-size: 0.85rem;
+            color: rgba(0, 0, 0, 0.6);
+            margin-bottom: 0.2rem;
+        }
+
+        .profile-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 0.2rem;
+        }
+
+        .profile-phone {
+            font-size: 0.82rem;
+            color: rgba(0, 0, 0, 0.5);
+            margin-bottom: 1.2rem;
+        }
+
+        .due-section {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .due-label {
+            font-size: 0.72rem;
+            color: rgba(0, 0, 0, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.2rem;
+        }
+
+        .due-amount {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+        }
+
+        .due-status {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 100px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .due-status.clear {
+            background: rgba(255, 255, 255, 0.15);
+            color: rgba(0, 0, 0, 0.8);
+        }
+
+        .due-status.pending {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+
+        /* ── Quick Actions ── */
+        .quick-action {
+            display: block;
+            width: 100%;
+            background: var(--green-card);
+            border: 1px solid var(--green-border);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.8rem;
+            text-decoration: none;
+            color: #1a3d1f;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .quick-action:hover {
+            border-color: var(--green);
+            transform: translateY(-1px);
+        }
+
+        .quick-action-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .quick-action-left {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .quick-action-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(23, 168, 74, 0.12);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .quick-action-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.1rem;
+        }
+
+        .quick-action-sub {
+            font-size: 0.75rem;
+            color: rgba(0, 0, 0, 0.45);
+            font-weight: 300;
+        }
+
+        .quick-action-arrow {
+            color: rgba(0, 0, 0, 0.35);
+            font-size: 1.2rem;
+        }
+
+        /* ── Section ── */
+        .section-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: rgba(0, 0, 0, 0.45);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* ── Entries ── */
+        .entry-card {
+            background: var(--green-card);
+            border: 1px solid var(--green-border);
+            border-radius: 12px;
+            padding: 1rem 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .entry-card.credit {
+            border-left: 3px solid var(--red);
+        }
+
+        .entry-card.debit {
+            border-left: 3px solid var(--green);
+        }
+
+        .entry-left {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .entry-type {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .entry-type.credit {
+            color: #f87171;
+        }
+
+        .entry-type.debit {
+            color: var(--green);
+        }
+
+        .entry-details {
+            font-size: 0.85rem;
+            color: rgba(0, 0, 0, 0.5);
+            font-weight: 300;
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .entry-date {
+            font-size: 0.72rem;
+            color: rgba(0, 0, 0, 0.35);
+        }
+
+        .entry-amount {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .entry-amount.credit {
+            color: #f87171;
+        }
+
+        .entry-amount.debit {
+            color: var(--green);
+        }
+
+        /* ── States ── */
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: rgba(0, 0, 0, 0.4);
+            font-size: 0.88rem;
+        }
+
+        .empty-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .loading-state {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .loading-spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid var(--green-border);
+            border-top-color: var(--green);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            color: rgba(0, 0, 0, 0.45);
+            font-size: 0.88rem;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: rgba(0, 0, 0, 0.25);
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="kn">ಕನ್ನಡ</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="hi">हिन्दी</button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-title">Hegde Store</div>
+        <button class="logout-btn" id="logoutBtn">
+            <span id="logoutText">ಲಾಗ್ ಔಟ್</span>
+        </button>
+    </header>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-state">
+        <div class="loading-spinner"></div>
+        <div class="loading-text" id="loadingText">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="mainContent" style="display: none;">
+        <!-- Profile Card -->
+        <div class="profile-card">
+            <div class="greeting" id="greeting">ನಮಸ್ಕಾರ,</div>
+            <div class="profile-name" id="profileName"></div>
+            <div class="profile-phone" id="profilePhone"></div>
+            <div class="due-section">
+                <div class="due-label" id="dueLabel">ಒಟ್ಟು ಬಾಕಿ ಮೊತ್ತ</div>
+                <div class="due-amount">₹<span id="dueAmount">0</span></div>
+                <div class="due-status" id="dueStatus"></div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <a href="breakdown.html" class="quick-action" id="breakdownLink">
+            <div class="quick-action-inner">
+                <div class="quick-action-left">
+                    <div class="quick-action-icon">📋</div>
+                    <div>
+                        <div class="quick-action-title" id="breakdownTitle">ಎಲ್ಲಾ ವ್ಯವಹಾರಗಳು</div>
+                        <div class="quick-action-sub" id="breakdownSub">ಸಂಪೂರ್ಣ ವ್ಯವಹಾರ ಇತಿಹಾಸ ನೋಡಿ</div>
+                    </div>
+                </div>
+                <div class="quick-action-arrow">→</div>
+            </div>
+        </a>
+
+        <!-- Recent Transactions -->
+        <div class="section-title" id="recentTitle">ಇತ್ತೀಚಿನ ವ್ಯವಹಾರಗಳು</div>
+        <div id="entriesList"></div>
+    </main>
+
+    <div class="footer" id="footer">ಹೆಗ್ಡೆ ಅಂಗಡಿ — ದೊಂಡೇರಂಗಡಿ</div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+        import { getFirestore, doc, getDoc, collection, query, where, orderBy, limit, getDocs } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBblS7IEt26YXA7kpavhgvi45dLlfvzMX4",
+            authDomain: "hegde-store.firebaseapp.com",
+            projectId: "hegde-store",
+            storageBucket: "hegde-store.firebasestorage.app",
+            messagingSenderId: "799415980193",
+            appId: "1:799415980193:web:c5ff1595ca4ea2928b60e0"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        /* ─── Translations ─── */
+        const translations = {
+            kn: {
+                greeting: 'ನಮಸ್ಕಾರ,',
+                logoutText: 'ಲಾಗ್ ಔಟ್',
+                loadingText: 'ಲೋಡ್ ಆಗುತ್ತಿದೆ...',
+                dueLabel: 'ಒಟ್ಟು ಬಾಕಿ ಮೊತ್ತ',
+                dueClear: '✅ ಯಾವುದೇ ಬಾಕಿ ಇಲ್ಲ',
+                duePending: '⚠️ ಬಾಕಿ ಇದೆ',
+                breakdownTitle: 'ಎಲ್ಲಾ ವ್ಯವಹಾರಗಳು',
+                breakdownSub: 'ಸಂಪೂರ್ಣ ವ್ಯವಹಾರ ಇತಿಹಾಸ ನೋಡಿ',
+                recentTitle: 'ಇತ್ತೀಚಿನ ವ್ಯವಹಾರಗಳು',
+                emptyTitle: 'ಯಾವುದೇ ವ್ಯವಹಾರಗಳಿಲ್ಲ',
+                emptySub: 'ನಿಮ್ಮ ಅಂಗಡಿ ವ್ಯವಹಾರಗಳು ಇಲ್ಲಿ ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತವೆ.',
+                creditType: '➕ ಸಾಲ',
+                debitType: '➖ ಹಣ ಪಾವತಿ',
+                footer: 'ಹೆಗ್ಡೆ ಅಂಗಡಿ — ದೊಂಡೇರಂಗಡಿ'
+            },
+            en: {
+                greeting: 'Hello,',
+                logoutText: 'Logout',
+                loadingText: 'Loading...',
+                dueLabel: 'Total Due Amount',
+                dueClear: '✅ No dues',
+                duePending: '⚠️ Pending',
+                breakdownTitle: 'All Transactions',
+                breakdownSub: 'View complete transaction history',
+                recentTitle: 'Recent Transactions',
+                emptyTitle: 'No transactions yet',
+                emptySub: 'Your store transactions will appear here.',
+                creditType: '➕ Credit',
+                debitType: '➖ Payment',
+                footer: 'Hegde Store — Donderangadi'
+            },
+            hi: {
+                greeting: 'नमस्ते,',
+                logoutText: 'लॉगआउट',
+                loadingText: 'लोड हो रहा है...',
+                dueLabel: 'कुल बकाया राशि',
+                dueClear: '✅ कोई बकाया नहीं',
+                duePending: '⚠️ बकाया है',
+                breakdownTitle: 'सभी लेन-देन',
+                breakdownSub: 'पूर्ण लेन-देन इतिहास देखें',
+                recentTitle: 'हाल के लेन-देन',
+                emptyTitle: 'कोई लेन-देन नहीं',
+                emptySub: 'आपके स्टोर लेन-देन यहां दिखाई देंगे।',
+                creditType: '➕ उधार',
+                debitType: '➖ भुगतान',
+                footer: 'हेगड़े स्टोर — दोंडेरंगादी'
+            }
+        };
+
+        let currentLang = localStorage.getItem('hegde_lang') || 'kn';
+
+        function applyLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('hegde_lang', lang);
+            const t = translations[lang];
+
+            document.getElementById('greeting').textContent = t.greeting;
+            document.getElementById('logoutText').textContent = t.logoutText;
+            document.getElementById('loadingText').textContent = t.loadingText;
+            document.getElementById('dueLabel').textContent = t.dueLabel;
+            document.getElementById('breakdownTitle').textContent = t.breakdownTitle;
+            document.getElementById('breakdownSub').textContent = t.breakdownSub;
+            document.getElementById('recentTitle').textContent = t.recentTitle;
+            document.getElementById('footer').textContent = t.footer;
+
+            // Update due status
+            updateDueStatus();
+
+            // Re-render entries with new language
+            if (cachedEntries.length > 0) renderEntries(cachedEntries);
+            else if (entriesLoaded) renderEmpty();
+
+            // Font
+            if (lang === 'hi') {
+                document.body.style.fontFamily = "'Noto Sans Devanagari', 'DM Sans', sans-serif";
+            } else if (lang === 'en') {
+                document.body.style.fontFamily = "'DM Sans', sans-serif";
+            } else {
+                document.body.style.fontFamily = "'Noto Sans Kannada', 'DM Sans', sans-serif";
+            }
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+        });
+
+        /* ─── Session Check ─── */
+        const session = localStorage.getItem('hegde_customer');
+        if (!session) {
+            window.location.href = 'login.html';
+        }
+
+        const customer = JSON.parse(session || '{}');
+        const customerPhone = customer.phone || '';
+
+        if (!customerPhone) {
+            window.location.href = 'login.html';
+        }
+
+        let cachedEntries = [];
+        let entriesLoaded = false;
+        let totalDue = 0;
+
+        function updateDueStatus() {
+            const t = translations[currentLang];
+            const statusEl = document.getElementById('dueStatus');
+            if (totalDue <= 0) {
+                statusEl.textContent = t.dueClear;
+                statusEl.className = 'due-status clear';
+            } else {
+                statusEl.textContent = t.duePending;
+                statusEl.className = 'due-status pending';
+            }
+        }
+
+        function renderEntries(entries) {
+            const t = translations[currentLang];
+            const locale = currentLang === 'hi' ? 'hi-IN' : currentLang === 'en' ? 'en-IN' : 'kn-IN';
+            document.getElementById('entriesList').innerHTML = entries.map(e => {
+                const date = e.createdAt
+                    ? new Date(e.createdAt).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' })
+                    : '—';
+                return `
+                    <div class="entry-card ${e.type}">
+                        <div class="entry-left">
+                            <div class="entry-type ${e.type}">${e.type === 'credit' ? t.creditType : t.debitType}</div>
+                            <div class="entry-details">${e.details || '—'}</div>
+                            <div class="entry-date">${date}</div>
+                        </div>
+                        <div class="entry-amount ${e.type}">${e.type === 'credit' ? '+' : '-'}₹${(e.amount || 0).toLocaleString('en-IN')}</div>
+                    </div>`;
+            }).join('');
+        }
+
+        function renderEmpty() {
+            const t = translations[currentLang];
+            document.getElementById('entriesList').innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">📭</div>
+                    <div><strong>${t.emptyTitle}</strong></div>
+                    <div style="margin-top: 0.3rem;">${t.emptySub}</div>
+                </div>`;
+        }
+
+        /* ─── Load Data ─── */
+        async function loadProfile() {
+            try {
+                const snap = await getDoc(doc(db, 'customers', customerPhone));
+                if (!snap.exists()) {
+                    localStorage.removeItem('hegde_customer');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                const data = snap.data();
+                document.getElementById('profileName').textContent = data.name || customer.name || '';
+                document.getElementById('profilePhone').textContent = '📞 ' + customerPhone;
+                totalDue = data.totalDue || 0;
+                document.getElementById('dueAmount').textContent = totalDue.toLocaleString('en-IN');
+                updateDueStatus();
+
+                // Show profile immediately
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+
+                // Now try loading entries (may fail if index is still building)
+                try {
+                    const q = query(
+                        collection(db, 'entries'),
+                        where('customerId', '==', customerPhone),
+                        orderBy('createdAt', 'desc'),
+                        limit(10)
+                    );
+                    const entriesSnap = await getDocs(q);
+                    cachedEntries = [];
+                    entriesSnap.forEach(d => cachedEntries.push(d.data()));
+                    entriesLoaded = true;
+
+                    if (cachedEntries.length > 0) {
+                        renderEntries(cachedEntries);
+                    } else {
+                        renderEmpty();
+                    }
+                } catch (entryErr) {
+                    console.warn('Entries load error (index may still be building):', entryErr);
+                    renderEmpty();
+                }
+
+            } catch (err) {
+                console.error('Load error:', err);
+                document.getElementById('loadingState').innerHTML = `
+                    <div style="color: #f87171; padding: 2rem; text-align: center;">
+                        ⚠️ Error loading data. Please try again.
+                    </div>`;
+            }
+        }
+
+        /* ─── Logout ─── */
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('hegde_customer');
+            window.location.href = 'login.html';
+        });
+
+        /* ─── Init ─── */
+        applyLang(currentLang);
+        loadProfile();
+    </script>
+</body>
+
+</html>

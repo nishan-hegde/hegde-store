@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ಹೆಗ್ಡೆ ಅಂಗಡಿ — ದೊಂಡೆರಂಗಡಿ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #17a84a;
+      --green-dark: #052e16;
+      --green-card: #0d1f11;
+      --green-pale: #bbf7d0;
+      --cream: #f7f3ec;
+      --text-dark: #052e16;
+      --text-light: #f0faf3;
+      --border: rgba(23,168,74,0.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Kannada','DM Sans',sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    header {
+      background: var(--green-dark);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .header-logo { display: flex; align-items: center; gap: 0.75rem; }
+    .header-logo img { width: 52px; height: 52px; object-fit: cover; background: white; border-radius: 50%; padding: 2px; border: 2px solid var(--green); }
+    .logo-text { font-family: 'Syne',sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--green); letter-spacing: -0.5px; line-height: 1.1; }
+    .logo-sub { font-size: 0.7rem; color: var(--green-pale); font-weight: 400; font-family: 'DM Sans',sans-serif; letter-spacing: 0.5px; }
+    .header-actions { display: flex; align-items: center; gap: 1rem; }
+    .lang-select { background: var(--green-card); color: var(--green-pale); border: 1px solid var(--green); padding: 0.45rem 0.75rem; border-radius: 8px; font-family: 'DM Sans',sans-serif; font-size: 0.88rem; font-weight: 500; cursor: pointer; outline: none; transition: all 0.2s; }
+    .lang-select:hover { box-shadow: 0 0 10px rgba(23,168,74,0.3); }
+    .btn-login { background: var(--green); color: white; text-decoration: none; padding: 0.55rem 1.2rem; border-radius: 8px; font-weight: 600; transition: all 0.2s; font-size: 0.92rem; border: 1px solid var(--green); white-space: nowrap; }
+    .btn-login:hover { background: transparent; color: var(--green); }
+    main { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; display: flex; flex-direction: column; gap: 4rem; }
+    .hero { background: linear-gradient(135deg, var(--green-dark) 0%, #0a401e 100%); color: var(--text-light); padding: 3.5rem 2.5rem; border-radius: 24px; text-align: center; box-shadow: 0 10px 40px rgba(5,46,22,0.2); position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(23,168,74,0.12) 0%, transparent 60%); pointer-events: none; }
+    .hero-logo { width: 140px; height: 140px; object-fit: cover; margin: 0 auto 1.5rem auto; display: block; box-shadow: 0 4px 20px rgba(23,168,74,0.35); position: relative; z-index: 1; background: white; border-radius: 50%; padding: 6px; border: 3px solid var(--green); }
+    .hero h1 { font-family: 'Syne',sans-serif; font-size: 2.8rem; line-height: 1.2; margin-bottom: 0.6rem; color: #fff; position: relative; z-index: 1; }
+    .hero .location { color: var(--green); font-size: 1.1rem; font-weight: 600; margin-bottom: 1.2rem; text-transform: uppercase; letter-spacing: 1.5px; position: relative; z-index: 1; }
+    .hero-desc { font-size: 1.05rem; max-width: 580px; margin: 0 auto 2rem auto; color: var(--green-pale); position: relative; z-index: 1; }
+    .hero .cta { display: inline-block; background: var(--green); color: white; padding: 0.9rem 2rem; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 1.05rem; transition: all 0.3s; box-shadow: 0 4px 15px rgba(23,168,74,0.35); position: relative; z-index: 1; }
+    .hero .cta:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(23,168,74,0.45); background: #149542; }
+    .section-title { font-family: 'Syne',sans-serif; font-size: 1.9rem; color: var(--green-dark); text-align: center; margin-bottom: 0.5rem; }
+    .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--green); margin: 0.5rem auto 0; border-radius: 2px; }
+    .section-subtitle { text-align: center; color: #4b6354; font-size: 0.98rem; margin-bottom: 2.2rem; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .product-card { background: white; border-radius: 18px; padding: 1.6rem; box-shadow: 0 4px 16px rgba(0,0,0,0.05); border: 1px solid rgba(23,168,74,0.1); transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; display: flex; flex-direction: column; gap: 0.7rem; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(23,168,74,0.13); border-color: var(--green); }
+    .card-icon-row { display: flex; align-items: center; gap: 0.85rem; }
+    .card-icon { width: 54px; height: 54px; background: var(--green-dark); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; }
+    .card-title { font-family: 'Syne',sans-serif; font-size: 1.05rem; color: var(--green-dark); font-weight: 700; line-height: 1.3; }
+    .card-badge { display: inline-block; background: var(--green-pale); color: var(--green-dark); font-size: 0.68rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.15rem; }
+    .card-desc { color: #4b6354; font-size: 0.88rem; line-height: 1.55; }
+    .special-row { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .special-card { border-radius: 18px; padding: 1.8rem; color: white; display: flex; flex-direction: column; gap: 0.6rem; position: relative; overflow: hidden; }
+    .special-card::before { content: ''; position: absolute; top: -30%; right: -10%; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,0.07); pointer-events: none; }
+    .special-card.wholesale { background: linear-gradient(135deg, var(--green-dark), #0d5226); }
+    .special-card .sp-icon { font-size: 2.2rem; }
+    .special-card h3 { font-family: 'Syne',sans-serif; font-size: 1.2rem; }
+    .special-card p { font-size: 0.88rem; opacity: 0.85; line-height: 1.5; }
+    .contact-card { background: var(--green-dark); color: var(--text-light); padding: 2.5rem; border-radius: 18px; text-align: center; max-width: 620px; margin: 0 auto; box-shadow: 0 10px 30px rgba(5,46,22,0.15); }
+    .contact-card p { font-size: 1.05rem; margin-bottom: 0.9rem; color: var(--green-pale); }
+    .contact-card p:last-child { margin-bottom: 0; }
+    footer { background: #031c0d; color: #6b9b7a; text-align: center; padding: 1.8rem; font-size: 0.88rem; }
+    @media (max-width: 768px) {
+      header { padding: 0.8rem 1rem; }
+      .header-logo img { width: 40px; height: 40px; }
+      .logo-text { font-size: 1.2rem; }
+      .hero { padding: 2.5rem 1.2rem; }
+      .hero h1 { font-size: 2rem; }
+      .hero-logo { width: 110px; height: 110px; }
+      main { padding: 2rem 1rem; gap: 3rem; }
+      .products-grid { grid-template-columns: 1fr; }
+      .special-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .header-actions { gap: 0.5rem; }
+      .btn-login { padding: 0.45rem 0.8rem; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-logo">
+    <img id="headerLogoImg" src="images/hegde-logo.png?v=2" alt="Hegde Store Logo">
+    <div>
+      <div class="logo-text" data-i18n="logo">ಹೆಗ್ಡೆ ಅಂಗಡಿ</div>
+      <div class="logo-sub" data-i18n="logo_sub">ದೊಂಡೆರಂಗಡಿ · EST. 2024</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <select id="languageSelect" class="lang-select">
+      <option value="kn">ಕನ್ನಡ</option>
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+    <a href="customer/login.html" class="btn-login" data-i18n="customer_login">ಗ್ರಾಹಕ ಲಾಗಿನ್</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <img id="heroLogoImg" class="hero-logo" src="images/hegde-logo.png?v=2" alt="Hegde Store">
+    <h1 data-i18n="hero_title">ನಿಮ್ಮ ವಿಶ್ವಾಸಾರ್ಹ ಡಿಜಿಟಲ್ ದಿನಸಿ ಅಂಗಡಿ</h1>
+    <p class="location" data-i18n="hero_subtitle">ದೊಂಡೆರಂಗಡಿ, ಉಡುಪಿ · EST. 2024</p>
+    <p class="hero-desc" data-i18n="hero_desc">ನಿಮ್ಮ ಬಿಲ್ಗಳನ್ನು ವೀಕ್ಷಿಸಲು ಲಾಗಿನ್ ಮಾಡಿ. ನಾವು ನಿಮ್ಮ ಸೇವೆಗೆ ಸದಾ ಸಿದ್ಧ.</p>
+    <a href="customer/login.html" class="cta" data-i18n="btn_view_bills">ನನ್ನ ಬಿಲ್ ವೀಕ್ಷಿಸಿ</a>
+  </section>
+
+  <section class="features">
+    <h2 class="section-title" data-i18n="products_title">ನಮ್ಮ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಸೇವೆಗಳು</h2>
+    <p class="section-subtitle" data-i18n="products_sub">ನಿಮಗೆ ಬೇಕಾದ ಎಲ್ಲವೂ ಒಂದೇ ಅಂಗಡಿಯಲ್ಲಿ</p>
+
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="card-icon-row">
+          <div class="card-icon">🥦</div>
+          <div>
+            <div class="card-title" data-i18n="p1_title">ತಾಜಾ ತರಕಾರಿಗಳು</div>
+            <span class="card-badge" data-i18n="p1_badge">ಪ್ರತಿ 2 ದಿನಕ್ಕೊಮ್ಮೆ ತರಲಾಗುತ್ತದೆ</span>
+          </div>
+        </div>
+        <p class="card-desc" data-i18n="p1_desc">ಸ್ಥಳೀಯ ರೈತರಿಂದ ನೇರವಾಗಿ ತಂದ ತಾಜಾ ತರಕಾರಿಗಳು. ಪ್ರತಿ ಎರಡು ದಿನಕ್ಕೊಮ್ಮೆ ಹೊಸ ಸರಕು ಲಭ್ಯ.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="card-icon-row">
+          <div class="card-icon">🪔</div>
+          <div>
+            <div class="card-title" data-i18n="p2_title">ಪೂಜಾ ಸಾಮಗ್ರಿಗಳು</div>
+            <span class="card-badge" data-i18n="p2_badge">ಎಲ್ಲಾ ಬಗೆಯ ಪೂಜಾ ವಸ್ತುಗಳು</span>
+          </div>
+        </div>
+        <p class="card-desc" data-i18n="p2_desc">ದೈನಂದಿನ ಪೂಜೆ ಮತ್ತು ಹಬ್ಬ-ಹರಿದಿನಗಳಿಗೆ ಬೇಕಾದ ಎಲ್ಲಾ ಪೂಜಾ ಸಾಮಗ್ರಿಗಳು ಲಭ್ಯ.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="card-icon-row">
+          <div class="card-icon">🌾</div>
+          <div>
+            <div class="card-title" data-i18n="p3_title">ದಿನಸಿ ಸಾಮಾನುಗಳು</div>
+            <span class="card-badge" data-i18n="p3_badge">ನಿತ್ಯ ಅಗತ್ಯ ವಸ್ತುಗಳು</span>
+          </div>
+        </div>
+        <p class="card-desc" data-i18n="p3_desc">ಅಕ್ಕಿ, ಹಿಟ್ಟು, ಮಸಾಲೆ, ಸಕ್ಕರೆ, ಧಾನ್ಯಗಳು, ಬೆಲ್ಲ ಸೇರಿದಂತೆ ಎಲ್ಲಾ ದಿನಸಿ ಸಾಮಗ್ರಿಗಳು.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="card-icon-row">
+          <div class="card-icon">🧺</div>
+          <div>
+            <div class="card-title" data-i18n="p4_title">ಕುಟೀರ ಕೈಗಾರಿಕೆ ವಸ್ತುಗಳು</div>
+            <span class="card-badge" data-i18n="p4_badge">ಸ್ಥಳೀಯ ಗ್ರಾಮ ಕರಕುಶಲ</span>
+          </div>
+        </div>
+        <p class="card-desc" data-i18n="p4_desc">ಭಾರತೀಯ ಗ್ರಾಮೀಣ ಕರಕುಶಲ ವಸ್ತುಗಳು — ಜ್ಯೂಟ್ ಬುಟ್ಟಿ, ಮಡಿಕೆ ವಸ್ತುಗಳು, ಮನೆ ತಿಂಡಿಗಳು.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="card-icon-row">
+          <div class="card-icon">🥛</div>
+          <div>
+            <div class="card-title" data-i18n="p5_title">ಡೈರಿ, ತಿಂಡಿ ಮತ್ತು ಪಾನೀಯ</div>
+            <span class="card-badge" data-i18n="p5_badge">ತಾಜಾ ಮತ್ತು ಪ್ಯಾಕ್ಡ್</span>
+          </div>
+        </div>
+        <p class="card-desc" data-i18n="p5_desc">ಹಾಲು, ಮೊಸರು, ತುಪ್ಪ, ಬೆಣ್ಣೆ, ತರಹೇವಾರಿ ತಿಂಡಿಗಳು ಮತ್ತು ಪಾನೀಯಗಳು.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="card-icon-row">
+          <div class="card-icon">🧴</div>
+          <div>
+            <div class="card-title" data-i18n="p6_title">ವೈಯಕ್ತಿಕ ಆರೈಕೆ ಮತ್ತು ಮನೆ ಸ್ವಚ್ಛತೆ</div>
+            <span class="card-badge" data-i18n="p6_badge">ದೈನಂದಿನ ಅಗತ್ಯ</span>
+          </div>
+        </div>
+        <p class="card-desc" data-i18n="p6_desc">ಸೋಪು, ಶಾಂಪೂ, ಟೂತ್ಪೇಸ್ಟ್, ಮನೆ ಸ್ವಚ್ಛತಾ ಸಾಮಗ್ರಿಗಳು ಮತ್ತು ಶೌಚಾಲಯ ಅವಶ್ಯಕ ವಸ್ತುಗಳು.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="card-icon-row">
+          <div class="card-icon">🐄</div>
+          <div>
+            <div class="card-title" data-i18n="p7_title">ದನ ಮತ್ತು ಕೋಳಿ ಆಹಾರ</div>
+            <span class="card-badge" data-i18n="p7_badge">ಪ್ರಾಣಿ ಆಹಾರ</span>
+          </div>
+        </div>
+        <p class="card-desc" data-i18n="p7_desc">ದನ, ಎಮ್ಮೆ, ಮೇಕೆ ಮತ್ತು ಕೋಳಿಗಳಿಗೆ ಪೌಷ್ಟಿಕ ಆಹಾರ. ಮೇವು, ಹಿಂಡಿ, ಕೋಳಿ ಫೀಡ್ ಲಭ್ಯ.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="card-icon-row">
+          <div class="card-icon">🎉</div>
+          <div>
+            <div class="card-title" data-i18n="p8_title">ಕಾರ್ಯಕ್ರಮ ಸಾಮಗ್ರಿಗಳು</div>
+            <span class="card-badge" data-i18n="p8_badge">ಶುಭ ಕಾರ್ಯಗಳಿಗೆ</span>
+          </div>
+        </div>
+        <p class="card-desc" data-i18n="p8_desc">ಮದುವೆ, ಮನೆ ಪ್ರವೇಶ, ಹಬ್ಬ ಮತ್ತು ಇತರ ಕಾರ್ಯಕ್ರಮಗಳಿಗೆ ಸಂಪೂರ್ಣ ಸಾಮಗ್ರಿ ಪೂರೈಕೆ.</p>
+      </div>
+
+    </div>
+
+    <div class="special-row" style="margin-top:1.5rem;">
+      <div class="special-card wholesale">
+        <div class="sp-icon">🏭</div>
+        <h3 data-i18n="sp2_title">ಸಗಟು ವ್ಯಾಪಾರಿಗಳಿಗೆ</h3>
+        <p data-i18n="sp2_desc">ಸಗಟು ದರದಲ್ಲಿ ಎಲ್ಲಾ ಸಾಮಗ್ರಿಗಳು ಲಭ್ಯ. ದೊಡ್ಡ ಆರ್ಡರ್ಗಳಿಗೆ ವಿಶೇಷ ರಿಯಾಯಿತಿ. ಸಂಪರ್ಕಿಸಿ.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2 class="section-title" data-i18n="contact_title">ಸಂಪರ್ಕಿಸಿ</h2>
+    <div class="contact-card">
+      <p data-i18n="contact_address">📍 ದೊಂಡೆರಂಗಡಿ, ಕಾರ್ಕಳ ತಾಲೂಕು, ಉಡುಪಿ ಜಿಲ್ಲೆ, ಕರ್ನಾಟಕ</p>
+      <p data-i18n="contact_time">🕒 ಪ್ರಾತಃ 8:00 ರಿಂದ ರಾತ್ರಿ 8:00 ರವರೆಗೆ</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p data-i18n="footer_text">© ಹೆಗ್ಡೆ ಅಂಗಡಿ — ದೊಂಡೆರಂಗಡಿ, ಉಡುಪಿ, ಕರ್ನಾಟಕ · EST. 2024</p>
+</footer>
+
+<script>
+  const translations = {
+    kn: {
+      logo: "ಹೆಗ್ಡೆ ಅಂಗಡಿ", logo_sub: "ದೊಂಡೆರಂಗಡಿ · EST. 2024",
+      customer_login: "ಗ್ರಾಹಕ ಲಾಗಿನ್",
+      hero_title: "ನಿಮ್ಮ ವಿಶ್ವಾಸಾರ್ಹ ಡಿಜಿಟಲ್ ದಿನಸಿ ಅಂಗಡಿ",
+      hero_subtitle: "ದೊಂಡೆರಂಗಡಿ, ಉಡುಪಿ · EST. 2024",
+      hero_desc: "ನಿಮ್ಮ ಬಿಲ್ಗಳನ್ನು ವೀಕ್ಷಿಸಲು ಲಾಗಿನ್ ಮಾಡಿ. ನಾವು ನಿಮ್ಮ ಸೇವೆಗೆ ಸದಾ ಸಿದ್ಧ.",
+      btn_view_bills: "ನನ್ನ ಬಿಲ್ ವೀಕ್ಷಿಸಿ",
+      products_title: "ನಮ್ಮ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಸೇವೆಗಳು",
+      products_sub: "ನಿಮಗೆ ಬೇಕಾದ ಎಲ್ಲವೂ ಒಂದೇ ಅಂಗಡಿಯಲ್ಲಿ",
+      p1_title: "ತಾಜಾ ತರಕಾರಿಗಳು", p1_badge: "ಪ್ರತಿ 2 ದಿನಕ್ಕೊಮ್ಮೆ ತರಲಾಗುತ್ತದೆ",
+      p1_desc: "ಸ್ಥಳೀಯ ರೈತರಿಂದ ನೇರವಾಗಿ ತಂದ ತಾಜಾ ತರಕಾರಿಗಳು. ಪ್ರತಿ ಎರಡು ದಿನಕ್ಕೊಮ್ಮೆ ಹೊಸ ಸರಕು ಲಭ್ಯ.",
+      p2_title: "ಪೂಜಾ ಸಾಮಗ್ರಿಗಳು", p2_badge: "ಎಲ್ಲಾ ಬಗೆಯ ಪೂಜಾ ವಸ್ತುಗಳು",
+      p2_desc: "ದೈನಂದಿನ ಪೂಜೆ ಮತ್ತು ಹಬ್ಬ-ಹರಿದಿನಗಳಿಗೆ ಬೇಕಾದ ಎಲ್ಲಾ ಪೂಜಾ ಸಾಮಗ್ರಿಗಳು ಲಭ್ಯ.",
+      p3_title: "ದಿನಸಿ ಸಾಮಾನುಗಳು", p3_badge: "ನಿತ್ಯ ಅಗತ್ಯ ವಸ್ತುಗಳು",
+      p3_desc: "ಅಕ್ಕಿ, ಹಿಟ್ಟು, ಮಸಾಲೆ, ಸಕ್ಕರೆ, ಧಾನ್ಯಗಳು, ಬೆಲ್ಲ ಸೇರಿದಂತೆ ಎಲ್ಲಾ ದಿನಸಿ ಸಾಮಗ್ರಿಗಳು.",
+      p4_title: "ಕುಟೀರ ಕೈಗಾರಿಕೆ ವಸ್ತುಗಳು", p4_badge: "ಸ್ಥಳೀಯ ಗ್ರಾಮ ಕರಕುಶಲ",
+      p4_desc: "ಭಾರತೀಯ ಗ್ರಾಮೀಣ ಕರಕುಶಲ ವಸ್ತುಗಳು — ಜ್ಯೂಟ್ ಬುಟ್ಟಿ, ಮಡಿಕೆ ವಸ್ತುಗಳು, ಮನೆ ತಿಂಡಿಗಳು.",
+      p5_title: "ಡೈರಿ, ತಿಂಡಿ ಮತ್ತು ಪಾನೀಯ", p5_badge: "ತಾಜಾ ಮತ್ತು ಪ್ಯಾಕ್ಡ್",
+      p5_desc: "ಹಾಲು, ಮೊಸರು, ತುಪ್ಪ, ಬೆಣ್ಣೆ, ತರಹೇವಾರಿ ತಿಂಡಿಗಳು ಮತ್ತು ಪಾನೀಯಗಳು.",
+      p6_title: "ವೈಯಕ್ತಿಕ ಆರೈಕೆ ಮತ್ತು ಮನೆ ಸ್ವಚ್ಛತೆ", p6_badge: "ದೈನಂದಿನ ಅಗತ್ಯ",
+      p6_desc: "ಸೋಪು, ಶಾಂಪೂ, ಟೂತ್ಪೇಸ್ಟ್, ಮನೆ ಸ್ವಚ್ಛತಾ ಸಾಮಗ್ರಿಗಳು ಮತ್ತು ಶೌಚಾಲಯ ಅವಶ್ಯಕ ವಸ್ತುಗಳು.",
+      p7_title: "ದನ ಮತ್ತು ಕೋಳಿ ಆಹಾರ", p7_badge: "ಪ್ರಾಣಿ ಆಹಾರ",
+      p7_desc: "ದನ, ಎಮ್ಮೆ, ಮೇಕೆ ಮತ್ತು ಕೋಳಿಗಳಿಗೆ ಪೌಷ್ಟಿಕ ಆಹಾರ. ಮೇವು, ಹಿಂಡಿ, ಕೋಳಿ ಫೀಡ್ ಲಭ್ಯ.",
+      p8_title: "ಕಾರ್ಯಕ್ರಮ ಸಾಮಗ್ರಿಗಳು", p8_badge: "ಶುಭ ಕಾರ್ಯಗಳಿಗೆ",
+      p8_desc: "ಮದುವೆ, ಮನೆ ಪ್ರವೇಶ, ಹಬ್ಬ ಮತ್ತು ಇತರ ಕಾರ್ಯಕ್ರಮಗಳಿಗೆ ಸಂಪೂರ್ಣ ಸಾಮಗ್ರಿ ಪೂರೈಕೆ.",
+
+      sp2_title: "ಸಗಟು ವ್ಯಾಪಾರಿಗಳಿಗೆ",
+      sp2_desc: "ಸಗಟು ದರದಲ್ಲಿ ಎಲ್ಲಾ ಸಾಮಗ್ರಿಗಳು ಲಭ್ಯ. ದೊಡ್ಡ ಆರ್ಡರ್ಗಳಿಗೆ ವಿಶೇಷ ರಿಯಾಯಿತಿ.",
+      contact_title: "ಸಂಪರ್ಕಿಸಿ",
+      contact_address: "📍 ದೊಂಡೆರಂಗಡಿ, ಕಾರ್ಕಳ ತಾಲೂಕು, ಉಡುಪಿ ಜಿಲ್ಲೆ, ಕರ್ನಾಟಕ",
+      contact_time: "🕒 ಪ್ರಾತಃ 8:00 ರಿಂದ ರಾತ್ರಿ 8:00 ರವರೆಗೆ",
+      footer_text: "© ಹೆಗ್ಡೆ ಅಂಗಡಿ — ದೊಂಡೆರಂಗಡಿ, ಉಡುಪಿ, ಕರ್ನಾಟಕ · EST. 2024"
+    },
+    en: {
+      logo: "Hegde Store", logo_sub: "Donderangadi · EST. 2024",
+      customer_login: "Customer Login",
+      hero_title: "Your Trusted Digital General Store",
+      hero_subtitle: "Donderangadi, Udupi · EST. 2024",
+      hero_desc: "Login to view your bills. We are always ready to serve you.",
+      btn_view_bills: "View My Bills",
+      products_title: "Our Products & Services",
+      products_sub: "Everything you need, all in one store",
+      p1_title: "Fresh Vegetables", p1_badge: "Restocked Every 2 Days",
+      p1_desc: "Fresh vegetables sourced directly from local farmers. New stock arrives every two days.",
+      p2_title: "Pooja Items", p2_badge: "All Types of Pooja Supplies",
+      p2_desc: "All pooja supplies for daily worship and festivals — incense, diyas, flowers, coconut, kumkum and more.",
+      p3_title: "Pantry Staples", p3_badge: "Daily Essentials",
+      p3_desc: "Rice, flour, spices, sugar, grains, jaggery and all daily grocery essentials.",
+      p4_title: "Cottage Industry Products", p4_badge: "Local Village Crafts",
+      p4_desc: "Indian village handicrafts — jute baskets, pottery items, cow leash, chicken leash, plastic rolls, homemade regional savoury snacks.",
+      p5_title: "Dairy, Snacks & Beverages", p5_badge: "Fresh & Packed",
+      p5_desc: "Milk, curd, ghee, butter, all kinds of snacks and beverages — packed and fresh.",
+      p6_title: "Personal Care & Household Cleaning", p6_badge: "Daily Necessities",
+      p6_desc: "Soaps, shampoos, toothpaste, household cleaning supplies and all toiletries.",
+      p7_title: "Cattle & Poultry Feed", p7_badge: "Animal Food",
+      p7_desc: "Nutritious food for cattle, buffalo, goats and poultry. Hay, cattle feed, poultry feed and mineral mix.",
+      p8_title: "Function & Event Supplies", p8_badge: "For All Occasions",
+      p8_desc: "Complete supply of goods for weddings, housewarming, festivals and all other functions. Bulk orders welcome.",
+
+      sp2_title: "Wholesale Dealers Welcome",
+      sp2_desc: "All products available at wholesale rates. Special discounts for bulk orders. Contact us today.",
+      contact_title: "Contact Us",
+      contact_address: "📍 Donderangadi, Karkala Taluk, Udupi District, Karnataka",
+      contact_time: "🕒 8:00 AM to 8:00 PM",
+      footer_text: "© Hegde Store — Donderangadi, Udupi, Karnataka · EST. 2024"
+    },
+    hi: {
+      logo: "हेगड़े स्टोर", logo_sub: "डोंडेरंगडी · EST. 2024",
+      customer_login: "ग्राहक लॉगिन",
+      hero_title: "आपका भरोसेमंद डिजिटल जनरल स्टोर",
+      hero_subtitle: "डोंडेरंगडी, उडुपी · EST. 2024",
+      hero_desc: "अपने बिल देखने के लिए लॉगिन करें। हम आपकी सेवा के लिए हमेशा तैयार हैं।",
+      btn_view_bills: "मेरे बिल देखें",
+      products_title: "हमारे उत्पाद और सेवाएँ",
+      products_sub: "आपकी हर ज़रूरत एक ही दुकान में",
+      p1_title: "ताज़ी सब्ज़ियाँ", p1_badge: "हर 2 दिन में नई खेप",
+      p1_desc: "स्थानीय किसानों से सीधे लाई गई ताज़ी सब्ज़ियाँ। हर दो दिन में नया माल आता है।",
+      p2_title: "पूजा सामग्री", p2_badge: "सभी प्रकार की पूजा वस्तुएँ",
+      p2_desc: "दैनिक पूजा और त्योहारों के लिए सभी पूजा सामग्री — अगरबत्ती, दीपक, फूल, नारियल, कुमकुम और अधिक।",
+      p3_title: "किराना सामान", p3_badge: "रोज़मर्रा की ज़रूरतें",
+      p3_desc: "चावल, आटा, मसाले, चीनी, अनाज, गुड़ सहित सभी किराना सामग्री।",
+      p4_title: "कुटीर उद्योग उत्पाद", p4_badge: "स्थानीय ग्रामीण हस्तकला",
+      p4_desc: "भारतीय ग्रामीण हस्तकला — जूट की टोकरी, मिट्टी के बर्तन, गाय की रस्सी, मुर्गी की रस्सी, प्लास्टिक रोल, घर के नमकीन।",
+      p5_title: "डेयरी, नाश्ता और पेय", p5_badge: "ताज़ा और पैक्ड",
+      p5_desc: "दूध, दही, घी, मक्खन, विभिन्न प्रकार के नाश्ते और पेय पदार्थ।",
+      p6_title: "व्यक्तिगत देखभाल और घर की सफाई", p6_badge: "दैनिक ज़रूरतें",
+      p6_desc: "साबुन, शैम्पू, टूथपेस्ट, घर की सफाई का सामान और सभी टॉयलेट्री।",
+      p7_title: "मवेशी और मुर्गी आहार", p7_badge: "पशु आहार",
+      p7_desc: "गाय, भैंस, बकरी और मुर्गी के लिए पौष्टिक आहार। चारा, खल, मुर्गी दाना और खनिज मिश्रण।",
+      p8_title: "कार्यक्रम और आयोजन सामग्री", p8_badge: "सभी अवसरों के लिए",
+      p8_desc: "शादी, गृहप्रवेश, त्योहार और सभी कार्यक्रमों के लिए पूरी सामग्री की आपूर्ति। बल्क ऑर्डर स्वागत है।",
+
+      sp2_title: "थोक व्यापारियों का स्वागत",
+      sp2_desc: "सभी उत्पाद थोक मूल्य पर उपलब्ध। बड़े ऑर्डर पर विशेष छूट। आज संपर्क करें।",
+      contact_title: "संपर्क करें",
+      contact_address: "📍 डोंडेरंगडी, करकला तालुक, उडुपी जिला, कर्नाटक",
+      contact_time: "🕒 सुबह 8:00 बजे से रात 8:00 बजे तक",
+      footer_text: "© हेगड़े स्टोर — डोंडेरंगडी, उडुपी, कर्नाटक · EST. 2024"
+    }
+  };
+
+  const langSelect = document.getElementById('languageSelect');
+  function setLanguage(lang) {
+    const dict = translations[lang];
+    if (!dict) return;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.documentElement.lang = lang;
+    localStorage.setItem('selectedLang', lang);
+  }
+  langSelect.addEventListener('change', e => setLanguage(e.target.value));
+  const savedLang = localStorage.getItem('selectedLang') || 'kn';
+  langSelect.value = savedLang;
+  setLanguage(savedLang);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,706 @@
+﻿<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SMS ಸೆಟ್ಟಿಂಗ್‌ — ಹೆಗ್ಡೆ ಅಂಗಡಿ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Syne:wght@700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --green: #17a84a;
+            --green-glow: #22c55e;
+            --dark-bg: #052e16;
+            --card-bg: #0d1f11;
+            --pale: #bbf7d0;
+            --border: #1a3d1f;
+            --text: #d1fae5;
+            --text-dim: #6b9b7a;
+            --red: #ef4444;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Kannada', 'DM Sans', sans-serif;
+            background: var(--dark-bg);
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        /* ── Header ── */
+        header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .back-btn {
+            color: var(--pale);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--green);
+        }
+
+        .header-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--pale);
+        }
+
+        .header-spacer {
+            width: 60px;
+        }
+
+        /* ── Main ── */
+        main {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* ── Customer Banner ── */
+        .customer-banner {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green) 0%, #0d6b30 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .customer-info h2 {
+            font-family: 'Noto Sans Kannada', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--pale);
+            line-height: 1.3;
+        }
+
+        .customer-info p {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            margin-top: 2px;
+        }
+
+        /* ── Toggle Row ── */
+        .toggle-row {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .toggle-label {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .toggle-label h3 {
+            font-family: 'Noto Sans Kannada', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--pale);
+        }
+
+        .toggle-label p {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            line-height: 1.4;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 52px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--border);
+            border-radius: 28px;
+            transition: 0.3s;
+        }
+
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle-switch input:checked+.toggle-slider {
+            background: var(--green);
+            box-shadow: 0 0 12px rgba(23, 168, 74, 0.4);
+        }
+
+        .toggle-switch input:checked+.toggle-slider::before {
+            transform: translateX(24px);
+        }
+
+        /* ── Settings Card ── */
+        .settings-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+            transition: opacity 0.3s, filter 0.3s;
+        }
+
+        .settings-card.disabled {
+            opacity: 0.4;
+            pointer-events: none;
+            filter: grayscale(0.5);
+        }
+
+        .section-title {
+            font-family: 'Noto Sans Kannada', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+
+        /* ── Date Grid ── */
+        .date-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .field-group label {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+        }
+
+        .field-group input,
+        .field-group select {
+            background: var(--dark-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.7rem 0.8rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-family: 'DM Sans', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+            color-scheme: dark;
+        }
+
+        .field-group input:focus {
+            border-color: var(--green);
+        }
+
+        /* ── Day Selector ── */
+        .days-row {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .day-btn {
+            flex: 1;
+            min-width: 40px;
+            padding: 0.55rem 0.2rem;
+            border: 1.5px solid var(--border);
+            background: transparent;
+            color: var(--text-dim);
+            border-radius: 10px;
+            font-family: 'Noto Sans Kannada', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .day-btn:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .day-btn.selected {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(23, 168, 74, 0.3);
+        }
+
+        /* ── SMS Preview ── */
+        .sms-preview {
+            background: var(--dark-bg);
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+        }
+
+        .sms-preview-label {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sms-preview-msg {
+            font-family: 'Noto Sans Kannada', sans-serif;
+            font-size: 0.88rem;
+            color: var(--pale);
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        /* ── Save Button ── */
+        .save-btn {
+            background: var(--green);
+            color: #fff;
+            border: none;
+            padding: 0.9rem;
+            border-radius: 12px;
+            font-family: 'Noto Sans Kannada', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+        }
+
+        .save-btn:hover {
+            background: var(--green-glow);
+            box-shadow: 0 4px 16px rgba(23, 168, 74, 0.3);
+        }
+
+        .save-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .save-btn.disabled-visual {
+            opacity: 0.4;
+            pointer-events: none;
+            filter: grayscale(0.5);
+        }
+
+        /* ── Spinner ── */
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── Toast ── */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card-bg);
+            border: 1px solid var(--green);
+            color: var(--pale);
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-family: 'Noto Sans Kannada', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 100;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+            max-width: 90vw;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            border-color: var(--red);
+            color: #fca5a5;
+        }
+
+        /* ── Loading Skeleton ── */
+        .loading-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+            gap: 1rem;
+        }
+
+        .loading-state .spinner {
+            width: 32px;
+            height: 32px;
+            border-width: 3px;
+            border-color: rgba(23, 168, 74, 0.2);
+            border-top-color: var(--green);
+        }
+
+        .loading-state p {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a class="back-btn" id="backBtn" href="home.html">← ಹಿಂತಿರುಗಿ</a>
+        <div class="header-title">SMS ಸೆಟ್ಟಿಂಗ್‌</div>
+        <div class="header-spacer"></div>
+    </header>
+
+    <main>
+
+        <!-- LOADING STATE -->
+        <div class="loading-state" id="loadingState">
+            <div class="spinner"></div>
+            <p>ಲೋಡ್ ಆಗುತ್ತಿದೆ...</p>
+        </div>
+
+        <!-- CONTENT (hidden until loaded) -->
+        <div id="pageContent" style="display:none; flex-direction:column; gap:1rem;">
+
+            <!-- CUSTOMER BANNER -->
+            <div class="customer-banner">
+                <div class="avatar" id="avatar"></div>
+                <div class="customer-info">
+                    <h2 id="customerName"></h2>
+                    <p id="customerPhone"></p>
+                </div>
+            </div>
+
+            <!-- TOGGLE ROW -->
+            <div class="toggle-row">
+                <div class="toggle-label">
+                    <h3>📱 SMS ಜ್ಞಾಪನೆ</h3>
+                    <p>ನಿಗದಿತ ಸಮಯದಲ್ಲಿ ಬಾಕಿ SMS ಕಳುಹಿಸಿ</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="smsToggle" />
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <!-- SETTINGS CARD -->
+            <div class="settings-card disabled" id="settingsCard">
+
+                <!-- Date Range -->
+                <div>
+                    <div class="section-title">ದಿನಾಂಕ ಅವಧಿ</div>
+                    <div class="date-grid">
+                        <div class="field-group">
+                            <label>ಪ್ರಾರಂಭ ದಿನಾಂಕ</label>
+                            <input type="date" id="startDate" />
+                        </div>
+                        <div class="field-group">
+                            <label>ಅಂತ್ಯ ದಿನಾಂಕ</label>
+                            <input type="date" id="endDate" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Time -->
+                <div>
+                    <div class="section-title">SMS ಸಮಯ</div>
+                    <div class="field-group">
+                        <label>ದಿನದ ಸಮಯ</label>
+                        <input type="time" id="smsTime" value="09:00" />
+                    </div>
+                </div>
+
+                <!-- Days of Week -->
+                <div>
+                    <div class="section-title">ವಾರದ ದಿನಗಳು</div>
+                    <div class="days-row" id="daysRow">
+                        <button type="button" class="day-btn" data-day="Sun">ಭಾ</button>
+                        <button type="button" class="day-btn" data-day="Mon">ಸೋ</button>
+                        <button type="button" class="day-btn" data-day="Tue">ಮಂ</button>
+                        <button type="button" class="day-btn" data-day="Wed">ಬು</button>
+                        <button type="button" class="day-btn" data-day="Thu">ಗು</button>
+                        <button type="button" class="day-btn" data-day="Fri">ಶು</button>
+                        <button type="button" class="day-btn" data-day="Sat">ಶ</button>
+                    </div>
+                </div>
+
+                <!-- SMS Preview -->
+                <div class="sms-preview">
+                    <div class="sms-preview-label">SMS ಮುನ್ನೋಟ</div>
+                    <div class="sms-preview-msg" id="smsPreview"></div>
+                </div>
+
+            </div>
+
+            <!-- SAVE BUTTON -->
+            <button class="save-btn disabled-visual" id="saveBtn" disabled>
+                <span id="saveBtnText">✅ ಸೆಟ್ಟಿಂಗ್‌ ಉಳಿಸಿ</span>
+            </button>
+
+        </div>
+    </main>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+        import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js';
+        import { getFirestore, doc, getDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBblS7IEt26YXA7kpavhgvi45dLlfvzMX4",
+            authDomain: "hegde-store.firebaseapp.com",
+            projectId: "hegde-store",
+            storageBucket: "hegde-store.firebasestorage.app",
+            messagingSenderId: "799415980193",
+            appId: "1:799415980193:web:c5ff1595ca4ea2928b60e0"
+        };
+
+        const ADMIN_EMAIL = '1hegdenishan2002@gmail.com';
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const params = new URLSearchParams(window.location.search);
+        const phone = decodeURIComponent(params.get('phone') || '');
+        if (!phone) window.location.href = 'home.html';
+
+        // Set back button
+        document.getElementById('backBtn').href = `customer.html?phone=${encodeURIComponent(phone)}`;
+
+        let customerData = {};
+
+        // ── Auth check ──
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) { window.location.href = 'index.html'; return; }
+            if (user.email !== ADMIN_EMAIL) { window.location.href = '../index.html'; return; }
+            await loadCustomer();
+        });
+
+        // ── Load customer ──
+        async function loadCustomer() {
+            try {
+                const snap = await getDoc(doc(db, 'customers', phone));
+                if (!snap.exists()) {
+                    document.getElementById('loadingState').innerHTML = '<p style="color:#fca5a5;">⚠️ ಗ್ರಾಹಕ ಕಂಡುಬಂದಿಲ್ಲ.</p>';
+                    setTimeout(() => window.location.href = `customer.html?phone=${encodeURIComponent(phone)}`, 2000);
+                    return;
+                }
+
+                customerData = snap.data();
+                const name = customerData.name || 'ಗ್ರಾಹಕ';
+                const totalDue = customerData.totalDue || 0;
+
+                // Fill banner
+                const initials = name.split(' ').map(w => w.charAt(0)).join('').substring(0, 2).toUpperCase();
+                document.getElementById('avatar').textContent = initials;
+                document.getElementById('customerName').textContent = name;
+                document.getElementById('customerPhone').textContent = phone;
+
+                // SMS preview
+                updatePreview(name, totalDue);
+
+                // Pre-fill saved settings
+                const s = customerData.smsSettings;
+                if (s) {
+                    document.getElementById('smsToggle').checked = s.enabled || false;
+                    if (s.startDate) document.getElementById('startDate').value = s.startDate;
+                    if (s.endDate) document.getElementById('endDate').value = s.endDate;
+                    if (s.timeOfDay) document.getElementById('smsTime').value = s.timeOfDay;
+                    if (s.days && Array.isArray(s.days)) {
+                        document.querySelectorAll('.day-btn').forEach(btn => {
+                            if (s.days.includes(btn.dataset.day)) {
+                                btn.classList.add('selected');
+                            }
+                        });
+                    }
+                    updateToggleState(s.enabled || false);
+                }
+
+                // Show content
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('pageContent').style.display = 'flex';
+
+            } catch (err) {
+                console.error(err);
+                showToast('⚠️ ಡೇಟಾ ಲೋಡ್ ಮಾಡಲು ದೋಷ.', true);
+            }
+        }
+
+        // ── SMS Preview ──
+        function updatePreview(name, totalDue) {
+            document.getElementById('smsPreview').textContent =
+                `ಪ್ರಿಯ ${name},\nಹೆಗ್ಡೆ ಅಂಗಡಿಯಲ್ಲಿ ನಿಮ್ಮ ಒಟ್ಟು ಬಾಕಿ: ₹${totalDue.toLocaleString('en-IN')}.\nದಯವಿಟ್ಟು ಶೀಘ್ರ ಪಾವತಿಸಿ.`;
+        }
+
+        // ── Toggle ──
+        function updateToggleState(enabled) {
+            const card = document.getElementById('settingsCard');
+            const saveBtn = document.getElementById('saveBtn');
+            if (enabled) {
+                card.classList.remove('disabled');
+                saveBtn.classList.remove('disabled-visual');
+                saveBtn.disabled = false;
+            } else {
+                card.classList.add('disabled');
+                saveBtn.classList.remove('disabled-visual');
+                saveBtn.disabled = false;
+            }
+        }
+
+        document.getElementById('smsToggle').addEventListener('change', (e) => {
+            updateToggleState(e.target.checked);
+        });
+
+        // ── Day buttons ──
+        document.querySelectorAll('.day-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('selected');
+            });
+        });
+
+        // ── Toast ──
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.className = 'toast' + (isError ? ' error' : '');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ── Save ──
+        document.getElementById('saveBtn').addEventListener('click', async () => {
+            const enabled = document.getElementById('smsToggle').checked;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const timeOfDay = document.getElementById('smsTime').value;
+            const selectedDays = Array.from(document.querySelectorAll('.day-btn.selected')).map(b => b.dataset.day);
+
+            // Validation (only if enabled)
+            if (enabled) {
+                if (!startDate) { showToast('ದಯವಿಟ್ಟು ಪ್ರಾರಂಭ ದಿನಾಂಕ ಆಯ್ಕೆ ಮಾಡಿ.', true); return; }
+                if (!endDate) { showToast('ದಯವಿಟ್ಟು ಅಂತ್ಯ ದಿನಾಂಕ ಆಯ್ಕೆ ಮಾಡಿ.', true); return; }
+                if (selectedDays.length === 0) { showToast('ದಯವಿಟ್ಟು ಕನಿಷ್ಠ ಒಂದು ದಿನ ಆಯ್ಕೆ ಮಾಡಿ.', true); return; }
+            }
+
+            const saveBtn = document.getElementById('saveBtn');
+            const saveBtnText = document.getElementById('saveBtnText');
+            saveBtn.disabled = true;
+            saveBtnText.innerHTML = '<span class="spinner"></span> ಉಳಿಸಲಾಗುತ್ತಿದೆ...';
+
+            try {
+                await updateDoc(doc(db, 'customers', phone), {
+                    smsSettings: {
+                        enabled,
+                        startDate,
+                        endDate,
+                        timeOfDay,
+                        days: selectedDays
+                    }
+                });
+                showToast('✅ SMS ಸೆಟ್ಟಿಂಗ್‌ ಉಳಿಸಲಾಗಿದೆ!');
+            } catch (err) {
+                console.error(err);
+                showToast('⚠️ ಉಳಿಸಲು ದೋಷ ಉಂಟಾಗಿದೆ.', true);
+            }
+
+            saveBtnText.textContent = '✅ ಸೆಟ್ಟಿಂಗ್‌ ಉಳಿಸಿ';
+            saveBtn.disabled = false;
+        });
+    </script>
+
+</body>
+
+</html>

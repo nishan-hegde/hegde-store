@@ -1,0 +1,580 @@
+﻿<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ವ್ಯವಹಾರ ಇತಿಹಾಸ — ಹೆಗ್ಡೆ ಅಂಗಡಿ</title>
+    <meta name="description" content="View your complete transaction history at Hegde Store." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Syne:wght@700;800&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --green: #17a84a;
+            --green-dark: #f0faf3;
+            --green-card: #ffffff;
+            --green-pale: #1a5a2e;
+            --green-border: #c8e6d0;
+            --red: #ef4444;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Kannada', 'DM Sans', sans-serif;
+            background: var(--green-dark);
+            min-height: 100vh;
+            color: #1a3d1f;
+        }
+
+        /* ── Language Switcher ── */
+        .lang-switcher {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.35rem;
+            z-index: 100;
+        }
+
+        .lang-btn {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 100px;
+            border: 1.5px solid var(--green);
+            background: transparent;
+            color: var(--green);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .lang-btn:hover {
+            background: rgba(23, 168, 74, 0.1);
+        }
+
+        .lang-btn.active {
+            background: var(--green);
+            color: white;
+        }
+
+        /* ── Header ── */
+        header {
+            background: var(--green-card);
+            border-bottom: 1px solid var(--green-border);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--green-pale);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--green);
+        }
+
+        .header-title {
+            font-family: 'Noto Sans Kannada', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a3d1f;
+        }
+
+        /* ── Main ── */
+        main {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* ── Filter Tabs ── */
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            border: 1.5px solid var(--green-border);
+            background: transparent;
+            color: rgba(0, 0, 0, 0.5);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .filter-tab:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .filter-tab.active {
+            background: var(--green);
+            border-color: var(--green);
+            color: white;
+        }
+
+        /* ── Summary Bar ── */
+        .summary-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-item {
+            background: var(--green-card);
+            border: 1px solid var(--green-border);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .summary-label {
+            font-size: 0.72rem;
+            color: rgba(0, 0, 0, 0.45);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.3rem;
+        }
+
+        .summary-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .summary-value.credit {
+            color: #f87171;
+        }
+
+        .summary-value.debit {
+            color: var(--green);
+        }
+
+        /* ── Entries ── */
+        .entries-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .entry-card {
+            background: var(--green-card);
+            border: 1px solid var(--green-border);
+            border-radius: 12px;
+            padding: 1rem 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .entry-card.credit {
+            border-left: 3px solid var(--red);
+        }
+
+        .entry-card.debit {
+            border-left: 3px solid var(--green);
+        }
+
+        .entry-left {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .entry-type {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .entry-type.credit {
+            color: #f87171;
+        }
+
+        .entry-type.debit {
+            color: var(--green);
+        }
+
+        .entry-details {
+            font-size: 0.85rem;
+            color: rgba(0, 0, 0, 0.5);
+            font-weight: 300;
+            margin-bottom: 0.25rem;
+        }
+
+        .entry-date {
+            font-size: 0.72rem;
+            color: rgba(0, 0, 0, 0.35);
+        }
+
+        .entry-amount {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .entry-amount.credit {
+            color: #f87171;
+        }
+
+        .entry-amount.debit {
+            color: var(--green);
+        }
+
+        /* ── States ── */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: rgba(0, 0, 0, 0.4);
+            font-size: 0.88rem;
+        }
+
+        .empty-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .loading-state {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .loading-spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid var(--green-border);
+            border-top-color: var(--green);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            color: rgba(0, 0, 0, 0.45);
+            font-size: 0.88rem;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: rgba(0, 0, 0, 0.25);
+            font-size: 0.75rem;
+        }
+
+        .entry-count {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.78rem;
+            color: rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="kn">ಕನ್ನಡ</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="hi">हिन्दी</button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <a href="profile.html" class="back-btn" id="backBtn">← <span id="backText">ಹಿಂತಿರುಗಿ</span></a>
+        <div class="header-title" id="headerTitle">ವ್ಯವಹಾರ ಇತಿಹಾಸ</div>
+        <div style="width: 70px;"></div>
+    </header>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-state">
+        <div class="loading-spinner"></div>
+        <div class="loading-text" id="loadingText">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="mainContent" style="display: none;">
+        <!-- Filter Tabs -->
+        <div class="filter-tabs" id="filterTabs">
+            <button class="filter-tab active" data-filter="all" id="filterAll">ಎಲ್ಲಾ</button>
+            <button class="filter-tab" data-filter="credit" id="filterCredit">➕ ಸಾಲ</button>
+            <button class="filter-tab" data-filter="debit" id="filterDebit">➖ ಹಣ ಪಾವತಿ</button>
+        </div>
+
+        <!-- Summary Bar -->
+        <div class="summary-bar">
+            <div class="summary-item">
+                <div class="summary-label" id="totalCreditLabel">ಒಟ್ಟು ಸಾಲ</div>
+                <div class="summary-value credit" id="totalCredit">₹0</div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-label" id="totalDebitLabel">ಒಟ್ಟು ಪಾವತಿ</div>
+                <div class="summary-value debit" id="totalDebit">₹0</div>
+            </div>
+        </div>
+
+        <!-- Entries List -->
+        <div class="entries-list" id="entriesList"></div>
+        <div class="entry-count" id="entryCount"></div>
+    </main>
+
+    <div class="footer" id="footer">ಹೆಗ್ಡೆ ಅಂಗಡಿ — ದೊಂಡೇರಂಗಡಿ</div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+        import { getFirestore, collection, query, where, orderBy, getDocs } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBblS7IEt26YXA7kpavhgvi45dLlfvzMX4",
+            authDomain: "hegde-store.firebaseapp.com",
+            projectId: "hegde-store",
+            storageBucket: "hegde-store.firebasestorage.app",
+            messagingSenderId: "799415980193",
+            appId: "1:799415980193:web:c5ff1595ca4ea2928b60e0"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        /* ─── Translations ─── */
+        const translations = {
+            kn: {
+                backText: 'ಹಿಂತಿರುಗಿ',
+                headerTitle: 'ವ್ಯವಹಾರ ಇತಿಹಾಸ',
+                loadingText: 'ಲೋಡ್ ಆಗುತ್ತಿದೆ...',
+                filterAll: 'ಎಲ್ಲಾ',
+                filterCredit: '➕ ಸಾಲ',
+                filterDebit: '➖ ಹಣ ಪಾವತಿ',
+                totalCreditLabel: 'ಒಟ್ಟು ಸಾಲ',
+                totalDebitLabel: 'ಒಟ್ಟು ಪಾವತಿ',
+                creditType: '➕ ಸಾಲ',
+                debitType: '➖ ಹಣ ಪಾವತಿ',
+                emptyAll: 'ಯಾವುದೇ ವ್ಯವಹಾರಗಳಿಲ್ಲ.',
+                emptyCredit: 'ಯಾವುದೇ ಸಾಲ ನಮೂದುಗಳಿಲ್ಲ.',
+                emptyDebit: 'ಯಾವುದೇ ಪಾವತಿ ನಮೂದುಗಳಿಲ್ಲ.',
+                entryCount: 'ವ್ಯವಹಾರಗಳು',
+                footer: 'ಹೆಗ್ಡೆ ಅಂಗಡಿ — ದೊಂಡೇರಂಗಡಿ'
+            },
+            en: {
+                backText: 'Back',
+                headerTitle: 'Transaction History',
+                loadingText: 'Loading...',
+                filterAll: 'All',
+                filterCredit: '➕ Credit',
+                filterDebit: '➖ Payment',
+                totalCreditLabel: 'Total Credit',
+                totalDebitLabel: 'Total Paid',
+                creditType: '➕ Credit',
+                debitType: '➖ Payment',
+                emptyAll: 'No transactions yet.',
+                emptyCredit: 'No credit entries.',
+                emptyDebit: 'No payment entries.',
+                entryCount: 'transactions',
+                footer: 'Hegde Store — Donderangadi'
+            },
+            hi: {
+                backText: 'वापस',
+                headerTitle: 'लेन-देन इतिहास',
+                loadingText: 'लोड हो रहा है...',
+                filterAll: 'सभी',
+                filterCredit: '➕ उधार',
+                filterDebit: '➖ भुगतान',
+                totalCreditLabel: 'कुल उधार',
+                totalDebitLabel: 'कुल भुगतान',
+                creditType: '➕ उधार',
+                debitType: '➖ भुगतान',
+                emptyAll: 'कोई लेन-देन नहीं।',
+                emptyCredit: 'कोई उधार नहीं।',
+                emptyDebit: 'कोई भुगतान नहीं।',
+                entryCount: 'लेन-देन',
+                footer: 'हेगड़े स्टोर — दोंडेरंगादी'
+            }
+        };
+
+        let currentLang = localStorage.getItem('hegde_lang') || 'kn';
+        let currentFilter = 'all';
+
+        function applyLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('hegde_lang', lang);
+            const t = translations[lang];
+
+            document.getElementById('backText').textContent = t.backText;
+            document.getElementById('headerTitle').textContent = t.headerTitle;
+            document.getElementById('loadingText').textContent = t.loadingText;
+            document.getElementById('filterAll').textContent = t.filterAll;
+            document.getElementById('filterCredit').textContent = t.filterCredit;
+            document.getElementById('filterDebit').textContent = t.filterDebit;
+            document.getElementById('totalCreditLabel').textContent = t.totalCreditLabel;
+            document.getElementById('totalDebitLabel').textContent = t.totalDebitLabel;
+            document.getElementById('footer').textContent = t.footer;
+
+            // Font
+            if (lang === 'hi') {
+                document.body.style.fontFamily = "'Noto Sans Devanagari', 'DM Sans', sans-serif";
+            } else if (lang === 'en') {
+                document.body.style.fontFamily = "'DM Sans', sans-serif";
+            } else {
+                document.body.style.fontFamily = "'Noto Sans Kannada', 'DM Sans', sans-serif";
+            }
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            // Re-render entries
+            if (allEntries.length > 0 || entriesLoaded) renderFiltered();
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+        });
+
+        /* ─── Session Check ─── */
+        const session = localStorage.getItem('hegde_customer');
+        if (!session) {
+            window.location.href = 'login.html';
+        }
+
+        const customer = JSON.parse(session || '{}');
+        const customerPhone = customer.phone || '';
+
+        if (!customerPhone) {
+            window.location.href = 'login.html';
+        }
+
+        let allEntries = [];
+        let entriesLoaded = false;
+
+        function renderFiltered() {
+            const t = translations[currentLang];
+            const locale = currentLang === 'hi' ? 'hi-IN' : currentLang === 'en' ? 'en-IN' : 'kn-IN';
+
+            const filtered = currentFilter === 'all'
+                ? allEntries
+                : allEntries.filter(e => e.type === currentFilter);
+
+            // Update summaries
+            const totalCreditAmt = allEntries.filter(e => e.type === 'credit').reduce((s, e) => s + (e.amount || 0), 0);
+            const totalDebitAmt = allEntries.filter(e => e.type === 'debit').reduce((s, e) => s + (e.amount || 0), 0);
+            document.getElementById('totalCredit').textContent = '₹' + totalCreditAmt.toLocaleString('en-IN');
+            document.getElementById('totalDebit').textContent = '₹' + totalDebitAmt.toLocaleString('en-IN');
+
+            // Render entries
+            const listEl = document.getElementById('entriesList');
+
+            if (filtered.length === 0) {
+                const emptyMsg = currentFilter === 'credit' ? t.emptyCredit
+                    : currentFilter === 'debit' ? t.emptyDebit
+                        : t.emptyAll;
+                listEl.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <div>${emptyMsg}</div>
+                    </div>`;
+                document.getElementById('entryCount').textContent = '';
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(e => {
+                const date = e.createdAt
+                    ? new Date(e.createdAt).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' })
+                    : '—';
+                return `
+                    <div class="entry-card ${e.type}">
+                        <div class="entry-left">
+                            <div class="entry-type ${e.type}">${e.type === 'credit' ? t.creditType : t.debitType}</div>
+                            <div class="entry-details">${e.details || '—'}</div>
+                            <div class="entry-date">${date}</div>
+                        </div>
+                        <div class="entry-amount ${e.type}">${e.type === 'credit' ? '+' : '-'}₹${(e.amount || 0).toLocaleString('en-IN')}</div>
+                    </div>`;
+            }).join('');
+
+            document.getElementById('entryCount').textContent = `${filtered.length} ${t.entryCount}`;
+        }
+
+        /* ─── Filter Tabs ─── */
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                currentFilter = tab.dataset.filter;
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderFiltered();
+            });
+        });
+
+        /* ─── Load Data ─── */
+        async function loadEntries() {
+            try {
+                const q = query(
+                    collection(db, 'entries'),
+                    where('customerId', '==', customerPhone),
+                    orderBy('createdAt', 'desc')
+                );
+                const snap = await getDocs(q);
+                allEntries = [];
+                snap.forEach(d => allEntries.push(d.data()));
+                entriesLoaded = true;
+
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+
+                renderFiltered();
+
+            } catch (err) {
+                console.error('Load error:', err);
+                document.getElementById('loadingState').innerHTML = `
+                    <div style="color: #f87171; padding: 2rem; text-align: center;">
+                        ⚠️ Error loading transactions. Please try again.
+                    </div>`;
+            }
+        }
+
+        /* ─── Init ─── */
+        applyLang(currentLang);
+        loadEntries();
+    </script>
+</body>
+
+</html>
